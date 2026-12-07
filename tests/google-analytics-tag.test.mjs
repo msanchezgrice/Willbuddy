@@ -56,3 +56,17 @@ test("records normalized SPA pageviews and downstream GA4 funnel events", async 
   assert.match(googleAds, /"purchase"/);
   assert.doesNotMatch(googleAds, /window\.location\.href/);
 });
+
+test("normalizes private dynamic routes on gtag config and SPA navigation", async () => {
+  const [layout, googleAds, webhook] = await Promise.all([
+    readFile(layoutPath, "utf8"),
+    readFile(googleAdsPath, "utf8"),
+    readFile(new URL("../src/app/api/stripe/webhook/route.ts", import.meta.url), "utf8"),
+  ]);
+
+  assert.match(layout, /\/session\/\[id\]/);
+  assert.match(layout, /\/summary\/\[id\]/);
+  assert.match(layout, /gtag\(["']set["']/);
+  assert.match(googleAds, /window\.gtag\?\.\(["']set["']/);
+  assert.match(webhook, /captureServerEvent\(["']payment_completed["']/);
+});

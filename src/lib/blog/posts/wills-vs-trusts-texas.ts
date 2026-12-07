@@ -69,7 +69,7 @@ Finally, a will can express the testator's intent for independent administration
 
 Texas Property Code Chapter 112 describes methods of creating a trust, the requirements of intent and trust property, and rules concerning beneficiaries, trustees, revocation, and modification. Section 112.001 recognizes creation by property transfer, declaration, exercise of a power, or a promise enforceable under law. Sections 112.004 and 112.005 address intent and property. See [Texas Property Code Sections 112.001–112.006](https://tcss.legis.texas.gov/resources/PR/htm/PR.112.htm).
 
-For a revocable living trust, the planning idea is to place specified property under trust ownership or the trust declaration while the settlor is alive and provide for successor management. But a document labeled “trust” does not automatically change title to every house, account, membership interest, or personal item. The transfer method depends on the asset, governing agreement, and trust language. Section 112.005's trust-property requirement is one reason “funding” needs careful legal implementation. See [Texas Property Code Section 112.005](https://tcss.legis.texas.gov/resources/PR/htm/PR.112.htm).
+For a revocable living trust, the planning idea is to place specified property under trust ownership or the trust declaration while the settlor is alive and provide for successor management. But a document labeled “trust” does not automatically change title to every house, account, membership interest, or personal item. The transfer method depends on the asset, governing agreement, and trust language. Section 112.005's trust-property requirement is one reason “funding” needs careful legal implementation. See [Texas Property Code Section 112.005](https://tcss.legis.texas.gov/resources/PR/htm/PR.112.htm), our [living trust in Texas guide](/guides/living-trust-texas), and the [Texas living trust funding checklist](/guides/living-trust-funding-checklist-texas).
 
 Whether trust property avoids a probate transfer at death depends on valid creation, title, funding, and the surrounding facts. Do not buy a trust solely from a broad promise that probate will disappear.
 
@@ -103,7 +103,7 @@ Ask a Texas attorney about a living trust when continuity of management for spec
 5. What property remains outside, and how will the will address it?
 6. How will the trust coordinate with marital-property rights, taxes, benefits, and creditor rules?
 
-Chapter 112 supplies the legal framework, but the answers are document- and asset-specific. See [Texas Property Code Chapter 112](https://tcss.legis.texas.gov/resources/PR/htm/PR.112.htm).
+Chapter 112 supplies the legal framework, but the answers are document- and asset-specific. See [Texas Property Code Chapter 112](https://tcss.legis.texas.gov/resources/PR/htm/PR.112.htm). To compare proposal scope and ongoing upkeep, review our [Texas living trust cost guide](/guides/living-trust-cost-texas) and model scenarios in the [Texas estate-planning cost calculator](/tools/texas-estate-planning-cost-calculator).
 
 ## Both plans need incapacity documents
 

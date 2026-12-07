@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { captureServerEvent } from "@/lib/analytics/server";
 import { getStripe } from "@/lib/stripe";
 import { createClient } from "@supabase/supabase-js";
 import type Stripe from "stripe";
@@ -78,6 +79,20 @@ export async function POST(request: Request) {
         { error: "Database insert failed" },
         { status: 500 }
       );
+    }
+
+    const { data: sessionRow } = await supabase
+      .from("sessions")
+      .select("user_id")
+      .eq("id", willbuddySessionId)
+      .maybeSingle();
+
+    if (sessionRow?.user_id) {
+      await captureServerEvent("payment_completed", sessionRow.user_id, {
+        source: "stripe_webhook",
+        amount_cents: session.amount_total ?? 4900,
+        currency: session.currency ?? "usd",
+      });
     }
 
     console.log(
