@@ -26,6 +26,10 @@ export function captureGooglePageview(
   const pageLocation = `${window.location.origin}${route}${getSafeAttributionQuery(attributionProperties)}`;
 
   runWhenGoogleTagReady(() => {
+    window.gtag?.("set", {
+      page_path: route,
+      page_location: pageLocation,
+    });
     window.gtag?.("event", "page_view", {
       app_name: "willbuddy",
       page_path: route,

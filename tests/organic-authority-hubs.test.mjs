@@ -93,3 +93,20 @@ test("privacy policy discloses the anonymous readiness research event", async ()
   assert.match(privacy, /anonymous multiple-choice\s+readiness survey/i);
   assert.match(privacy, /does not request names,\s+email addresses, asset values/i);
 });
+
+test("homepage product schema includes image and links unindexed guides directly", async () => {
+  const [home, willsVsTrusts, contactApi] = await Promise.all([
+    source("src/app/(marketing)/page.tsx"),
+    source("src/lib/blog/posts/wills-vs-trusts-texas.ts"),
+    source("src/app/api/contact/route.ts"),
+  ]);
+
+  assert.match(home, /image:\s*\[absoluteUrl\(["']\/opengraph-image["']\)\]/);
+  assert.match(home, /\/guides\/living-trust-texas/);
+  assert.match(home, /\/guides\/living-trust-cost-texas/);
+  assert.match(home, /\/blog\/choosing-a-guardian/);
+  assert.match(willsVsTrusts, /\/guides\/living-trust-texas/);
+  assert.match(willsVsTrusts, /\/guides\/living-trust-cost-texas/);
+  assert.match(willsVsTrusts, /\/guides\/living-trust-funding-checklist-texas/);
+  assert.match(contactApi, /readString\(body,\s*["']website["']/);
+});

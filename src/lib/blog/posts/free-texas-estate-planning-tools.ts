@@ -54,7 +54,7 @@ It then suggests one of three planning directions:
 - comparing both paths deserves more attention; or
 - a living-trust conversation with an attorney deserves priority.
 
-This tool deliberately avoids claiming that one structure is universally better. A trust must be created and funded correctly, and a will still plays an important role in many trust-centered plans. WillBuddy prepares will and incapacity-document drafts; it does not create trusts.
+This tool deliberately avoids claiming that one structure is universally better. A trust must be created and funded correctly, and a will still plays an important role in many trust-centered plans. Pair the tool with our [living trust in Texas guide](/guides/living-trust-texas) and [Texas living trust funding checklist](/guides/living-trust-funding-checklist-texas). WillBuddy prepares will and incapacity-document drafts; it does not create trusts.
 
 ## 3. See who may inherit in Texas without a will
 
@@ -77,7 +77,7 @@ The [Texas estate-planning cost calculator](/tools/texas-estate-planning-cost-ca
 - a probate-path illustration; and
 - will preparation plus the probate illustration.
 
-The important distinction is timing. Some costs happen while creating a plan. Others may arise later during administration. Actual fees depend on ownership, complexity, procedure, conflict, professional services, and the scope of the work. The calculator keeps your amounts in the browser and records only that the tool was used.
+The important distinction is timing. Some costs happen while creating a plan. Others may arise later during administration. Actual fees depend on ownership, complexity, procedure, conflict, professional services, and the scope of the work. You can compare attorney quotes line by line in our [living trust cost in Texas guide](/guides/living-trust-cost-texas). The calculator keeps your amounts in the browser and records only that the tool was used.
 
 ## 5. Match incapacity needs to the right Texas documents
 

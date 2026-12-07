@@ -145,8 +145,19 @@ window.dispatchEvent(new Event('willbuddy:meta-pixel-ready'));`}
             {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', 'G-T00BH5C80B', {'send_page_view': false});
-gtag('config', 'AW-18323307402', {'send_page_view': false});
+var wbPath = window.location.pathname || '/';
+var wbRoute = wbPath
+  .replace(/^\\/session\\/[^/]+$/, '/session/[id]')
+  .replace(/^\\/summary\\/[^/]+$/, '/summary/[id]')
+  .replace(/^\\/share\\/[^/]+$/, '/share/[token]')
+  .replace(/^\\/couple\\/join\\/[^/]+$/, '/couple/join/[token]')
+  .replace(/^\\/couple\\/compare\\/[^/]+$/, '/couple/compare/[id]')
+  .replace(/^\\/sign-in(?:\\/.*)?$/, '/sign-in')
+  .replace(/^\\/sign-up(?:\\/.*)?$/, '/sign-up');
+var wbLocation = window.location.origin + wbRoute;
+gtag('set', { page_path: wbRoute, page_location: wbLocation });
+gtag('config', 'G-T00BH5C80B', {'send_page_view': false, page_path: wbRoute, page_location: wbLocation});
+gtag('config', 'AW-18323307402', {'send_page_view': false, page_path: wbRoute, page_location: wbLocation});
 window.dispatchEvent(new Event('willbuddy:google-tag-ready'));`}
           </Script>
           <Providers>{children}</Providers>

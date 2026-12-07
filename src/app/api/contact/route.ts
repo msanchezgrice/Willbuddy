@@ -17,6 +17,11 @@ export async function POST(request: NextRequest) {
   const email = readString(body, "email", 254).toLowerCase();
   const topic = readString(body, "topic", 80) || "Support";
   const message = readString(body, "message", 4000);
+  const honeypot = readString(body, "website", 200);
+
+  if (honeypot) {
+    return NextResponse.json({ ok: true, ignored: true });
+  }
 
   if (!name || !EMAIL_PATTERN.test(email) || !message) {
     return NextResponse.json(

@@ -1,6 +1,6 @@
 import { auth } from "@clerk/nextjs/server";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
-import { siteConfig } from "@/lib/site";
+import { absoluteUrl, siteConfig } from "@/lib/site";
 import {
   Mic,
   ClipboardCheck,
@@ -143,6 +143,9 @@ function ResourcesSection() {
   const content = [
     ["Texas estate-planning articles", "/blog"],
     ["Source-linked planning guides", "/guides"],
+    ["Living trust in Texas", "/guides/living-trust-texas"],
+    ["Living trust cost in Texas", "/guides/living-trust-cost-texas"],
+    ["Choosing a guardian in Texas", "/blog/choosing-a-guardian"],
     ["Research and open methodology", "/research"],
   ] as const;
 
@@ -595,6 +598,7 @@ const productJsonLd = {
   "@context": "https://schema.org",
   "@type": "Product",
   name: "WillBuddy Document Package",
+  image: [absoluteUrl("/opengraph-image")],
   description:
     "Five Texas-compliant draft estate planning documents — last will and testament, guardianship designation, medical power of attorney, durable power of attorney, and HIPAA authorization — generated from a guided plan and intended for attorney review.",
   brand: { "@type": "Brand", name: "WillBuddy" },

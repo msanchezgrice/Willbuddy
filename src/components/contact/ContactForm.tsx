@@ -28,13 +28,19 @@ export function ContactForm() {
         email: formData.get("email"),
         topic: formData.get("topic"),
         message: formData.get("message"),
+        website: formData.get("website"),
       }),
     });
 
     if (response.ok) {
-      captureAnalyticsEvent("contact_form_submitted", {
-        topic: String(formData.get("topic") ?? "Support"),
-      });
+      const body = (await response.json().catch(() => null)) as
+        | { ignored?: boolean }
+        | null;
+      if (!body?.ignored) {
+        captureAnalyticsEvent("contact_form_submitted", {
+          topic: String(formData.get("topic") ?? "Support"),
+        });
+      }
       form.reset();
       setStatus({
         type: "success",
@@ -126,6 +132,17 @@ export function ContactForm() {
           name="message"
           maxLength={4000}
           required
+        />
+      </div>
+      <div className="sr-only" aria-hidden="true">
+        <label htmlFor="website">Website</label>
+        <input
+          id="website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          defaultValue=""
         />
       </div>
       <button
