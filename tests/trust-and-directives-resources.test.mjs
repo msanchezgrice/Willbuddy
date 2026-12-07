@@ -24,7 +24,13 @@ test("living trust guide is substantial, source-backed, canonical, and honest ab
   assert.match(source, /attorney conversation/i);
   assert.match(source, /not a law firm/i);
   assert.match(source, /["']Article["']/);
+  assert.match(source, /["']FAQPage["']/);
   assert.match(source, /["']BreadcrumbList["']/);
+  assert.match(source, /Texas Estates Code Chapter 114|Est\. Code Ch\. 114/i);
+  assert.match(source, /Texas Estates Code Chapter 401|Est\. Code Ch\. 401/i);
+  assert.match(source, /Texas Estates Code Chapter 257|Est\. Code Ch\. 257/i);
+  assert.match(source, /\/guides\/living-trust-cost-texas/);
+  assert.match(source, /\/guides\/living-trust-funding-checklist-texas/);
   assert.match(source, /replace\(\/<\/g/);
   assert.ok(source.split(/\s+/).length >= 850, "guide should be substantial");
 });
