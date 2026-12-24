@@ -121,12 +121,12 @@ export function WillTrustDecisionEngine() {
       className="my-3 scroll-mt-2 overflow-hidden rounded-2xl border border-[#D8CDBF] bg-[#F0EBE4]/70 shadow-sm sm:my-8 sm:rounded-3xl"
     >
       <div className="hidden border-b border-[#D8CDBF] bg-[#5B7A5E] px-5 py-6 text-white sm:block sm:px-7">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/75">
+        <p className="text-xs font-semibold text-white/75">
           Free Texas decision tool
         </p>
         <h2
           id="will-trust-tool-heading"
-          className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-bold"
+          className="mt-2 font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em]"
         >
           Should you start with a will or discuss a trust?
         </h2>
@@ -144,7 +144,7 @@ export function WillTrustDecisionEngine() {
               <legend
                 ref={questionLegendRef}
                 tabIndex={-1}
-                className="font-[family-name:var(--font-heading)] text-lg font-bold leading-snug text-[#2D2A26] outline-none sm:text-2xl"
+                className="font-[family-name:var(--font-heading)] text-lg tracking-[-0.015em] leading-snug text-[#2D2A26] outline-none sm:text-2xl"
               >
                 {currentQuestion.legend}
               </legend>
@@ -197,14 +197,14 @@ export function WillTrustDecisionEngine() {
           >
             <div className="flex items-start gap-3">
               <CheckCircle2
-                className="mt-0.5 h-6 w-6 shrink-0 text-[#5B7A5E]"
+                className="mt-0.5 h-6 w-6 shrink-0 text-[#446348]"
                 aria-hidden="true"
               />
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5B7A5E]">
+                <p className="text-xs font-semibold text-[#446348]">
                   Your planning direction
                 </p>
-                <h3 className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2D2A26]">
+                <h3 className="mt-2 font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] text-[#2D2A26]">
                   {result.title}
                 </h3>
                 <p className="mt-3 leading-relaxed text-[#5B4F3E]">
@@ -219,7 +219,7 @@ export function WillTrustDecisionEngine() {
                 <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[#5B4F3E]">
                   {result.reasons.map((reason) => (
                     <li key={reason} className="flex gap-2">
-                      <span aria-hidden="true" className="text-[#5B7A5E]">•</span>
+                      <span aria-hidden="true" className="text-[#446348]">•</span>
                       <span>{reason}</span>
                     </li>
                   ))}
@@ -230,7 +230,7 @@ export function WillTrustDecisionEngine() {
                 <ol className="mt-3 space-y-2 text-sm leading-relaxed text-[#5B4F3E]">
                   {result.nextSteps.map((step, index) => (
                     <li key={step} className="flex gap-2">
-                      <span className="font-semibold text-[#5B7A5E]">{index + 1}.</span>
+                      <span className="font-semibold text-[#446348]">{index + 1}.</span>
                       <span>{step}</span>
                     </li>
                   ))}
@@ -241,7 +241,7 @@ export function WillTrustDecisionEngine() {
             <div className="mt-7 flex flex-col gap-3 border-t border-[#E8E0D6] pt-6 sm:flex-row sm:items-center">
               <Link
                 href="/onboarding"
-                className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#5B7A5E] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#4A6A4D]"
+                className="inline-flex min-h-11 items-center justify-center rounded-lg bg-pine px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#35513F]"
               >
                 Build my will-first plan
                 <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />

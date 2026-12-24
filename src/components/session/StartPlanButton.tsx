@@ -47,6 +47,8 @@ export function StartPlanButton({
   }
 
   useEffect(() => {
+    // One-shot network request on mount; `started` guards against repeats.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (autoStart) void start();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoStart]);
@@ -60,7 +62,7 @@ export function StartPlanButton({
         data-testid="cta-start-plan"
         data-agent-action="start-plan"
         className={cn(
-          "inline-flex items-center justify-center gap-2 rounded-full bg-[#5B7A5E] px-8 py-3.5 font-semibold text-white shadow-lg shadow-[#5B7A5E]/25 transition-all hover:-translate-y-0.5 hover:bg-[#4A6A4D] disabled:opacity-60",
+          "inline-flex items-center justify-center gap-2 rounded-lg bg-pine px-8 py-3.5 font-semibold text-white transition-all hover:bg-[#35513F] disabled:opacity-60",
           className
         )}
       >

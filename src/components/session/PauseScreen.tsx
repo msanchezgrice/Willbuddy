@@ -80,10 +80,10 @@ export default function PauseScreen() {
             <CheckIcon className="size-5" />
           </div>
           <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-[#9B8E7E]">
+            <p className="text-xs font-medium text-[#6F6455]">
               Section complete
             </p>
-            <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2D2A26]">
+            <h2 className="font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] text-[#2D2A26]">
               {SECTION_LABELS[completedSection as Section]}
             </h2>
           </div>
@@ -92,13 +92,13 @@ export default function PauseScreen() {
         {/* Decisions captured */}
         {sectionDecisions.length > 0 ? (
           <div className="mb-6 rounded-xl bg-[#F0EBE4] p-4">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#5B7A5E]">
+            <p className="mb-2 text-xs font-semibold text-[#446348]">
               What we captured
             </p>
             <ul className="space-y-1.5 text-sm text-[#2D2A26]">
               {sectionDecisions.map((d) => (
                 <li key={d.id} className="flex gap-2">
-                  <span className="text-[#9B8E7E]">•</span>
+                  <span className="text-[#6F6455]">•</span>
                   <span>
                     <span className="font-medium">{formatKey(d.key)}:</span>{' '}
                     {d.value}
@@ -108,21 +108,21 @@ export default function PauseScreen() {
             </ul>
           </div>
         ) : (
-          <p className="mb-6 text-sm text-[#9B8E7E]">
+          <p className="mb-6 text-sm text-[#6F6455]">
             Nice work. Take a breath before we keep going.
           </p>
         )}
 
         {/* Next section preview */}
         <div className="mb-8 border-l-2 border-[#5B7A5E] pl-4">
-          <p className="text-xs font-medium uppercase tracking-wide text-[#9B8E7E]">
+          <p className="text-xs font-medium text-[#6F6455]">
             Next up
           </p>
           <h3 className="font-[family-name:var(--font-heading)] text-lg font-bold text-[#2D2A26]">
             {nextConfig.label}
           </h3>
           <p className="mt-1 text-sm text-[#5A5550]">{nextConfig.description}</p>
-          <p className="mt-2 text-xs text-[#9B8E7E]">
+          <p className="mt-2 text-xs text-[#6F6455]">
             Takes about {nextConfig.estimatedMinutes} minutes.
             {nextConfig.emotionalGuidance
               ? ' This one can be emotional — there’s no wrong answer.'
@@ -136,7 +136,7 @@ export default function PauseScreen() {
             type="button"
             onClick={() => void resumeFromPause()}
             className={cn(
-              'flex-1 rounded-xl bg-[#5B7A5E] px-6 py-3 text-sm font-semibold text-white',
+              'flex-1 rounded-lg bg-pine px-6 py-3 text-sm font-semibold text-white',
               'shadow-sm transition-colors hover:bg-[#4a6a4e]',
               'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5B7A5E]/40',
             )}
@@ -191,10 +191,10 @@ function WhereYouLeftOff({
             <PauseGlyph className="size-5" />
           </div>
           <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-[#9B8E7E]">
+            <p className="text-xs font-medium text-[#6F6455]">
               Session paused
             </p>
-            <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2D2A26]">
+            <h2 className="font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] text-[#2D2A26]">
               Where you left off
             </h2>
           </div>
@@ -214,13 +214,13 @@ function WhereYouLeftOff({
         {/* Recent answers */}
         {recent.length > 0 && (
           <div className="mb-8 rounded-xl bg-[#F0EBE4] p-4">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#5B7A5E]">
+            <p className="mb-2 text-xs font-semibold text-[#446348]">
               Recent answers
             </p>
             <ul className="space-y-1.5 text-sm text-[#2D2A26]">
               {recent.map((d) => (
                 <li key={d.id} className="flex gap-2">
-                  <span className="text-[#9B8E7E]">•</span>
+                  <span className="text-[#6F6455]">•</span>
                   <span>
                     <span className="font-medium">{formatKey(d.key)}:</span>{' '}
                     {d.value}
@@ -237,7 +237,7 @@ function WhereYouLeftOff({
             type="button"
             onClick={onResume}
             className={cn(
-              'flex-1 rounded-xl bg-[#5B7A5E] px-6 py-3 text-sm font-semibold text-white',
+              'flex-1 rounded-lg bg-pine px-6 py-3 text-sm font-semibold text-white',
               'shadow-sm transition-colors hover:bg-[#4a6a4e]',
               'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5B7A5E]/40',
             )}

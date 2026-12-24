@@ -206,7 +206,7 @@ export default function VoiceControls() {
             ? 'bg-[#5B7A5E] text-white shadow-md'
             : '',
           // active states (listening, thinking, speaking)
-          isActive ? 'bg-[#5B7A5E] text-white shadow-lg shadow-[#5B7A5E]/30' : '',
+          isActive ? 'bg-[#5B7A5E] text-white' : '',
           // pulsing glow for ai_thinking
           voiceState === 'ai_thinking' ? 'animate-pulse-glow' : '',
           // muted state overlay
@@ -226,7 +226,7 @@ export default function VoiceControls() {
       </button>
 
       {/* ---- State label ---- */}
-      <span className="text-sm text-[#9B8E7E] font-medium select-none">
+      <span className="text-sm text-[#6F6455] font-medium select-none">
         {stateLabel()}
       </span>
 
@@ -236,7 +236,7 @@ export default function VoiceControls() {
           <button
             type="button"
             onClick={pauseSession}
-            className="text-xs font-medium text-[#5B7A5E] hover:text-[#4a6a4e] underline underline-offset-2 transition-colors"
+            className="text-xs font-medium text-[#446348] hover:text-[#4a6a4e] underline underline-offset-2 transition-colors"
           >
             Pause session
           </button>
@@ -244,7 +244,7 @@ export default function VoiceControls() {
           <button
             type="button"
             onClick={disconnect}
-            className="text-xs text-[#9B8E7E] hover:text-[#2D2A26] underline underline-offset-2 transition-colors"
+            className="text-xs text-[#6F6455] hover:text-[#2D2A26] underline underline-offset-2 transition-colors"
           >
             End session
           </button>
@@ -258,27 +258,27 @@ export default function VoiceControls() {
             <button
               type="button"
               onClick={() => setConfirmFinish(true)}
-              className="rounded-full border border-[#5B7A5E] px-5 py-2 text-xs font-semibold text-[#5B7A5E] transition-colors hover:bg-[#5B7A5E]/5"
+              className="rounded-full border border-[#5B7A5E] px-5 py-2 text-xs font-semibold text-[#446348] transition-colors hover:bg-[#5B7A5E]/5"
             >
               Finish &amp; review my plan
             </button>
           ) : (
             <div className="flex flex-col items-center gap-2">
-              <p className="text-xs text-[#9B8E7E]">
+              <p className="text-xs text-[#6F6455]">
                 Wrap up and review your plan? Your answers are saved.
               </p>
               <div className="flex items-center gap-3">
                 <button
                   type="button"
                   onClick={finishSession}
-                  className="rounded-full bg-[#5B7A5E] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#4a6a4e]"
+                  className="rounded-lg bg-[#5B7A5E] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#4a6a4e]"
                 >
                   Yes, review my plan
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmFinish(false)}
-                  className="text-xs text-[#9B8E7E] underline underline-offset-2 hover:text-[#2D2A26]"
+                  className="text-xs text-[#6F6455] underline underline-offset-2 hover:text-[#2D2A26]"
                 >
                   Keep talking
                 </button>
@@ -293,7 +293,7 @@ export default function VoiceControls() {
         <button
           type="button"
           onClick={() => setShowTextInput(true)}
-          className="text-sm text-[#5B7A5E] hover:text-[#4a6a4e] underline underline-offset-2 transition-colors"
+          className="text-sm text-[#446348] hover:text-[#4a6a4e] underline underline-offset-2 transition-colors"
         >
           Type instead
         </button>
@@ -309,7 +309,7 @@ export default function VoiceControls() {
             placeholder="Type your message..."
             className={cn(
               'flex-1 rounded-xl border border-[#E8E0D6] bg-white px-4 py-2.5 text-sm',
-              'text-[#2D2A26] placeholder:text-[#9B8E7E]',
+              'text-[#2D2A26] placeholder:text-[#6F6455]',
               'focus:outline-none focus:ring-2 focus:ring-[#5B7A5E]/30 focus:border-[#5B7A5E]',
               'transition-all',
             )}
@@ -332,7 +332,7 @@ export default function VoiceControls() {
               setShowTextInput(false);
               setTextValue('');
             }}
-            className="text-xs text-[#9B8E7E] hover:text-[#2D2A26] transition-colors ml-1"
+            className="text-xs text-[#6F6455] hover:text-[#2D2A26] transition-colors ml-1"
           >
             Cancel
           </button>

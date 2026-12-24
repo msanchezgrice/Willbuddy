@@ -17,10 +17,10 @@ export default function SummaryError({
   return (
     <main className="flex min-h-[100dvh] items-center justify-center bg-[#FAF8F5] px-6 text-center">
       <section className="w-full max-w-lg rounded-3xl border border-[#D8CDBF] bg-white p-7 shadow-sm sm:p-9">
-        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#5B7A5E]">
+        <p className="text-sm font-semibold text-[#446348]">
           Your answers are safe
         </p>
-        <h1 className="mt-3 font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2D2A26]">
+        <h1 className="mt-3 font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] text-[#2D2A26]">
           We couldn’t open the review screen.
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-[#5B4F3E]">
@@ -31,7 +31,7 @@ export default function SummaryError({
           <button
             type="button"
             onClick={reset}
-            className="min-h-11 rounded-full bg-[#5B7A5E] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#4A6A4D]"
+            className="min-h-11 rounded-lg bg-pine px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#35513F]"
           >
             Try review again
           </button>

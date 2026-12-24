@@ -27,7 +27,7 @@ export function renderInviteEmail({
 
   const text = `${fromName} started an estate plan on WillBuddy and wants you to do your part.
 
-You'll each answer the same questions in your own private voice session (about 15 minutes), then we'll show you where you agree and where you need to talk.
+You'll each answer the same questions in your own private session (about 15 minutes), then we'll show you where you agree and where you need to talk.
 
 No lawyer clock, no long appointment. Take your time.
 
@@ -43,7 +43,7 @@ ${appUrl}`;
         <strong>${escape(fromName)}</strong> started an estate plan on WillBuddy and wants you to do your part.
       </p>
       <p style="font-size: 16px; line-height: 1.6; color: #5A5550; margin: 0 0 16px;">
-        You'll each answer the same questions in your own private voice session (about 15 minutes), then we'll show you where you agree and where you need to talk.
+        You'll each answer the same questions in your own private session (about 15 minutes), then we'll show you where you agree and where you need to talk.
       </p>
       <p style="font-size: 16px; line-height: 1.6; color: #5A5550; margin: 0 0 24px;">
         No lawyer clock, no long appointment. Take your time.

@@ -40,7 +40,7 @@ Run this cadence on launch day after T03 records production evidence.
 
 | Time | Routine | Evidence to record | Approval gate |
 | --- | --- | --- | --- |
-| T+0 | Confirm canonical production URL, Vercel deployment, domain alias, and env inventory. | Vercel deployment URL, production alias, commit SHA, env names only. | Domain, billing, or customer-email changes need Miguel approval. |
+| T+0 | Confirm canonical production URL, Vercel deployment, domain alias, and env inventory. | Vercel deployment URL, production alias, commit SHA, env names only. | Domain, billing, or customer-email changes need the owner approval. |
 | T+0 | Run production smoke. | `SMOKE_BASE_URL=https://mywillbuddy.com EXPECTED_SITE_URL=https://mywillbuddy.com npm run smoke:launch` output. | None for read-only smoke. |
 | T+0 | Verify legal/support/SEO public routes. | HTTP 200 for `/`, `/contact`, `/privacy`, `/terms`, `/robots.txt`, `/sitemap.xml`, `/opengraph-image`. | Content/legal copy changes need approval if materially changing claims. |
 | T+1h | Verify PostHog receipt. | Provider-visible `$pageview`, `signup_cta_clicked`, and `contact_form_submitted` receipt with route sanitization intact. | Provider project mutation beyond read-only verification needs approval. |
@@ -49,9 +49,9 @@ Run this cadence on launch day after T03 records production evidence.
 | T+2h | Verify Supabase compatibility. | `profiles.id` and `sessions.user_id` support Clerk text IDs; RLS/policies match service-role app paths. | Destructive migrations, policy broadening, or production data repair need approval. |
 | T+4h | Verify Vercel cron state. | Vercel cron exists for `/api/cron/emails` and logs show healthy schedule metadata. | Manual production cron invocation can send emails; do not trigger without approval. |
 | T+4h | Verify Search Console. | Property `https://mywillbuddy.com/`, sitemap submitted, crawl/indexing statuses recorded. | Manual indexing is allowed only after T09 verifies owned property and approved URL set. |
-| T+6h | Verify paid ads remain controlled. | Google Ads and Meta account/page/pixel/campaign state recorded as draft or paused unless Miguel approved activation. | Any spend, campaign enablement, budget increase, or billing change needs approval. |
+| T+6h | Verify paid ads remain controlled. | Google Ads and Meta account/page/pixel/campaign state recorded as draft or paused unless the owner approved activation. | Any spend, campaign enablement, budget increase, or billing change needs approval. |
 | T+12h | Review funnel and support backlog. | Counts for sessions started, checkout starts, purchases, support tickets, delivery failures, and provider errors. | Replies/refunds/custom account action need approval unless pre-authorized. |
-| T+24h | Write launch-day closeout. | One status note with production smoke, provider checks, blockers, and next-day action list. | Starting recurring Warm Start automations needs explicit Miguel approval. |
+| T+24h | Write launch-day closeout. | One status note with production smoke, provider checks, blockers, and next-day action list. | Starting recurring Warm Start automations needs explicit the owner approval. |
 
 ## Week-One Daily Checklist
 
@@ -72,7 +72,7 @@ Use exact same-day/provider proof for each count. If proof is missing, record
 - SEO/indexing: check `/robots.txt`, `/sitemap.xml`, Search Console coverage,
   crawl errors, and sitemap processing. Request indexing only for approved
   public routes.
-- Paid ads: confirm Google Ads and Meta spend remains paused/draft until Miguel
+- Paid ads: confirm Google Ads and Meta spend remains paused/draft until the owner
   approves activation. If active later, reconcile spend, conversions, URL tags,
   and disapproved ads daily.
 - Content/social/video: check T11/T14-approved assets only. No public posts or
@@ -83,7 +83,7 @@ Use exact same-day/provider proof for each count. If proof is missing, record
 
 ## Weekly Operating Review
 
-Run weekly after the first seven launch days, or earlier if Miguel explicitly
+Run weekly after the first seven launch days, or earlier if the owner explicitly
 moves the project into post-launch recurring operations.
 
 - Production reliability: Vercel deploy history, function errors, cron logs,
@@ -101,7 +101,7 @@ moves the project into post-launch recurring operations.
 - Legal/compliance: privacy/terms accuracy, data retention posture, attorney
   review notes, and "not legal advice" claim alignment.
 - Warm Start readiness: confirm launch workstreams are completed or explicitly
-  deferred, production launch evidence exists, and Miguel has approved recurring
+  deferred, production launch evidence exists, and the owner has approved recurring
   automation activation before scheduling anything.
 
 ## Provider Reconciliation Procedures
@@ -120,7 +120,7 @@ moves the project into post-launch recurring operations.
 
 ## Approval Gates
 
-Stop and ask Miguel at the exact action-time gate for:
+Stop and ask the owner at the exact action-time gate for:
 
 - Starting recurring Warm Start daily automations.
 - Enabling paid spend, resuming ads, increasing budgets, changing billing, or
@@ -142,7 +142,7 @@ Stop and ask Miguel at the exact action-time gate for:
 Do not start recurring automations from T16. The activation gate remains:
 
 `Activate only after launch workstreams are completed or explicitly deferred,
-production launch evidence is recorded, and Miguel approves moving into
+production launch evidence is recorded, and the owner approves moving into
 recurring daily automations.`
 
 Recurring topic ownership remains:

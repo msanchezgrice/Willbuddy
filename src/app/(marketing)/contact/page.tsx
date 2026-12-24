@@ -4,22 +4,23 @@ import { ContactForm } from "@/components/contact/ContactForm";
 import { getSupportEmail } from "@/lib/resend";
 
 export const metadata: Metadata = {
-  title: "Contact WillBuddy Support",
+  title: "Contact support",
   description:
     "Contact WillBuddy support for questions about your estate planning session, billing, privacy, or attorney review handoff.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
   const supportEmail = getSupportEmail();
 
   return (
-    <main className="flex-1 px-6 py-16 md:py-24">
-      <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-[0.85fr_1.15fr] md:items-start">
+    <main className="flex-1 px-5 sm:px-8 py-10 md:py-16">
+      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[0.85fr_1.15fr] md:items-start">
         <section>
-          <p className="mb-4 text-sm uppercase tracking-widest text-[#9B8E7E]">
+          <p className="mb-4 text-sm text-[#6F6455]">
             Support
           </p>
-          <h1 className="mb-5 font-[family-name:var(--font-heading)] text-3xl font-bold leading-tight text-[#2D2A26] md:text-4xl">
+          <h1 className="mb-5 font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] leading-tight text-[#2D2A26] md:text-4xl">
             Tell us what you need help with.
           </h1>
           <p className="mb-6 leading-relaxed text-[#5B4F3E]">
@@ -38,7 +39,7 @@ export default function ContactPage() {
             . WillBuddy is not a law firm and cannot provide legal advice.
           </p>
           <Link
-            className="mt-8 inline-block text-sm font-semibold text-[#5B7A5E] hover:text-[#2D2A26]"
+            className="mt-8 inline-block text-sm font-semibold text-[#446348] hover:text-[#2D2A26]"
             href="/"
           >
             Back to homepage

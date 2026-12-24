@@ -73,7 +73,7 @@ function EditableDecision({ decision }: { decision: Decision }) {
   if (isEditing) {
     return (
       <div className="flex items-baseline justify-between gap-2 group">
-        <dt className="text-xs text-[#9B8E7E] capitalize shrink-0">
+        <dt className="text-xs text-[#6F6455] capitalize shrink-0">
           {decision.key.replace(/_/g, ' ')}
         </dt>
         <div className="flex items-center gap-1 flex-1 min-w-0">
@@ -101,7 +101,7 @@ function EditableDecision({ decision }: { decision: Decision }) {
       onClick={() => setIsEditing(true)}
       title="Click to edit"
     >
-      <dt className="text-xs text-[#9B8E7E] capitalize shrink-0">
+      <dt className="text-xs text-[#6F6455] capitalize shrink-0">
         {decision.key.replace(/_/g, ' ')}
       </dt>
       <dd className="text-sm font-medium text-[#2D2A26] text-right truncate max-w-[60%] flex items-center gap-1">
@@ -151,22 +151,22 @@ export default function ContextPanel() {
       {/* Decisions So Far */}
       <div className="flex flex-col gap-3">
         <div className="flex items-baseline justify-between">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-[#9B8E7E]">
+          <h3 className="text-xs font-semibold text-[#6F6455]">
             Decisions So Far
           </h3>
           {decisions.length > 0 && (
-            <span className="text-[10px] text-[#9B8E7E]/70">Click to edit</span>
+            <span className="text-[10px] text-[#6F6455]/70">Click to edit</span>
           )}
         </div>
 
         {decisions.length === 0 ? (
-          <p className="text-sm text-[#9B8E7E]">
+          <p className="text-sm text-[#6F6455]">
             Your decisions will appear here as you discuss each topic.
           </p>
         ) : (
           Object.entries(decisionsBySection).map(([section, sectionDecisions]) => (
             <div key={section} className="rounded-xl border border-[#E8E0D6] bg-white p-4">
-              <h4 className="text-xs font-semibold text-[#5B7A5E] mb-2">
+              <h4 className="text-xs font-semibold text-[#446348] mb-2">
                 {SECTION_LABELS[section as Section]}
               </h4>
               <dl className="flex flex-col gap-1.5">

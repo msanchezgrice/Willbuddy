@@ -1,6 +1,6 @@
 # WillBuddy — Agent Guide
 
-WillBuddy (https://mywillbuddy.com) is a voice-first estate planning coach for Texas families. It walks users through wills, guardianship, healthcare wishes, and powers of attorney by conversation or step-by-step answers, and generates Texas-compliant draft documents for attorney review. WillBuddy is not a law firm and does not provide legal advice.
+WillBuddy (https://mywillbuddy.com) is a guided estate planning tool for Texas families. It walks users through wills, guardianship, healthcare wishes, and powers of attorney with step-by-step questions, and generates Texas draft documents for attorney review. WillBuddy is not a law firm and does not provide legal advice.
 
 ## Onboarding for agents
 

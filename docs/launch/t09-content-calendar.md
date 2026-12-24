@@ -25,4 +25,4 @@ Initial posts should target Texas estate-planning preparation questions, keep Wi
 
 ## Recurring Automation Handoff
 
-Warm Start can use this file as `contentCalendarPath` for post-launch `blog_post_live` work after Miguel approves recurring daily automations.
+Warm Start can use this file as `contentCalendarPath` for post-launch `blog_post_live` work after the owner approves recurring daily automations.

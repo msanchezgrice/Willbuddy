@@ -1,77 +1,71 @@
 import Link from "next/link";
-import { Clock, FileText, Shield } from "lucide-react";
 import { getSupportEmail } from "@/lib/resend";
+
+const linkClass =
+  "inline-flex min-h-9 items-center text-[#E7E3DA] underline-offset-4 hover:text-white hover:underline";
 
 export function Footer() {
   const supportEmail = getSupportEmail();
 
   return (
-    <footer className="px-6 py-12 border-t border-[#E8E0D6]">
-      <div className="max-w-2xl mx-auto text-center">
-        <p className="font-[family-name:var(--font-heading)] text-lg font-bold text-[#2D2A26] mb-4">
-          WillBuddy
-        </p>
-        <p className="text-xs text-[#9B8E7E] leading-relaxed max-w-lg mx-auto mb-6">
-          WillBuddy is not a law firm and does not provide legal advice. The
-          documents generated are drafts intended for review by a licensed
-          attorney. Use of this service does not create an attorney-client
-          relationship. WillBuddy is designed for Texas residents and generates
-          documents based on Texas estate law.
-        </p>
-        <nav
-          aria-label="Footer"
-          data-agent-nav="footer"
-          data-testid="nav-footer"
-          className="mb-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-[#5B4F3E]"
-        >
-          <Link className="hover:text-[#2D2A26]" href="/blog">
-            Blog
-          </Link>
-          <Link
-            className="hover:text-[#2D2A26]"
-            href="/texas-estate-planning"
+    <footer className="bg-pine px-5 py-14 text-[#C9D2C8] sm:px-8 md:py-16">
+      <div className="mx-auto max-w-6xl">
+        <div className="grid gap-10 md:grid-cols-[1.3fr_2fr]">
+          <div>
+            <p className="font-display text-2xl font-bold text-white">WillBuddy</p>
+            <p className="mt-3 max-w-xs text-[15px] leading-relaxed">
+              Texas estate planning, one question at a time.
+            </p>
+          </div>
+          <nav
+            aria-label="Footer"
+            data-agent-nav="footer"
+            data-testid="nav-footer"
+            className="grid grid-cols-2 gap-x-6 gap-y-8 text-[15px] sm:grid-cols-3"
           >
-            Texas planning guide
-          </Link>
-          <Link className="hover:text-[#2D2A26]" href="/tools">
-            Free tools
-          </Link>
-          <Link className="hover:text-[#2D2A26]" href="/research">
-            Research
-          </Link>
-          <Link className="hover:text-[#2D2A26]" href="/contact">
-            Contact
-          </Link>
-          <a className="hover:text-[#2D2A26]" href={`mailto:${supportEmail}`}>
-            {supportEmail}
-          </a>
-          <Link className="hover:text-[#2D2A26]" href="/privacy">
-            Privacy
-          </Link>
-          <Link className="hover:text-[#2D2A26]" href="/refunds">
-            Refunds
-          </Link>
-          <Link className="hover:text-[#2D2A26]" href="/terms">
-            Terms
-          </Link>
-        </nav>
-        <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-[#9B8E7E]">
-          <span className="flex items-center gap-1.5">
-            <Shield className="w-3.5 h-3.5" />
-            Encrypted
-          </span>
-          <span className="flex items-center gap-1.5">
-            <FileText className="w-3.5 h-3.5" />
-            Texas estate law
-          </span>
-          <span className="flex items-center gap-1.5">
-            <Clock className="w-3.5 h-3.5" />
-            ~15 min plan
-          </span>
+            <div>
+              <h2 className="font-semibold text-white">Plan</h2>
+              <ul className="mt-2">
+                <li><Link className={linkClass} href="/onboarding">Start a plan</Link></li>
+                <li><Link className={linkClass} href="/sign-in">Sign in</Link></li>
+                <li><Link className={linkClass} href="/#pricing">Pricing</Link></li>
+                <li><Link className={linkClass} href="/tools">Free tools</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h2 className="font-semibold text-white">Learn</h2>
+              <ul className="mt-2">
+                <li><Link className={linkClass} href="/texas-estate-planning">Texas planning guide</Link></li>
+                <li><Link className={linkClass} href="/guides">Living trust guides</Link></li>
+                <li><Link className={linkClass} href="/blog">Articles</Link></li>
+                <li><Link className={linkClass} href="/research">Research</Link></li>
+              </ul>
+            </div>
+            <div className="col-span-2 sm:col-span-1">
+              <h2 className="font-semibold text-white">Help and policies</h2>
+              <ul className="mt-2 grid grid-cols-2 gap-x-6 sm:block">
+                <li><Link className={linkClass} href="/contact">Contact</Link></li>
+                <li><Link className={linkClass} href="/privacy">Privacy</Link></li>
+                <li><Link className={linkClass} href="/terms">Terms</Link></li>
+                <li><Link className={linkClass} href="/refunds">Refunds</Link></li>
+              </ul>
+            </div>
+          </nav>
         </div>
-        <p className="text-xs text-[#9B8E7E] mt-8">
-          &copy; {new Date().getFullYear()} WillBuddy. All rights reserved.
-        </p>
+        <div className="mt-12 border-t border-white/20 pt-6 text-sm leading-relaxed">
+          <p className="max-w-[76ch]">
+            WillBuddy is not a law firm and does not provide legal advice. The
+            documents it generates are drafts for review by a licensed attorney.
+            Using this service does not create an attorney-client relationship.
+            WillBuddy is designed for Texas residents.
+          </p>
+          <p className="mt-4 flex flex-col gap-1 sm:flex-row sm:gap-6">
+            <a className={linkClass} href={`mailto:${supportEmail}`}>{supportEmail}</a>
+            <span className="inline-flex min-h-9 items-center">
+              &copy; {new Date().getFullYear()} WillBuddy
+            </span>
+          </p>
+        </div>
       </div>
     </footer>
   );

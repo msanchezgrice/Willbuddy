@@ -63,6 +63,7 @@ export const metadata: Metadata = {
     publishedTime: "2026-07-13",
     modifiedTime: reviewedOn,
     authors: ["WillBuddy Editorial Team"],
+    images: ["/opengraph-image"],
   },
 };
 
@@ -128,17 +129,17 @@ export default function LivingTrustTexasPage() {
         }}
       />
 
-      <header className="border-b border-[#E8E0D6] bg-[#F0EBE4]/60 px-6 py-14 md:py-20">
+      <header className="border-b border-[#E8E0D6] bg-[#F0EBE4]/60 px-5 sm:px-8 py-14 md:py-20">
         <div className="mx-auto max-w-3xl">
-          <nav aria-label="Breadcrumb" className="text-sm text-[#7F7467]">
+          <nav aria-label="Breadcrumb" className="text-sm text-[#6F6455]">
             <Link href="/">Home</Link> <span aria-hidden="true">/</span>{" "}
             <Link href="/guides">Guides</Link> <span aria-hidden="true">/</span>{" "}
             <span>Living trust in Texas</span>
           </nav>
-          <p className="mt-8 text-sm font-semibold uppercase tracking-[0.18em] text-[#5B7A5E]">
+          <p className="mt-8 text-sm font-semibold text-[#446348]">
             Texas trust guide
           </p>
-          <h1 className="mt-4 font-[family-name:var(--font-heading)] text-4xl font-bold leading-tight text-[#2D2A26] md:text-6xl">
+          <h1 className="mt-4 font-[family-name:var(--font-heading)] text-4xl tracking-[-0.015em] leading-tight text-[#2D2A26] md:text-5xl">
             Living trust in Texas: how it works, when it helps, and what it does not replace.
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-[#5B4F3E]">
@@ -172,7 +173,7 @@ export default function LivingTrustTexasPage() {
               <a
                 key={href}
                 href={href}
-                className="rounded-full border border-[#D8CDBF] bg-white px-3.5 py-1.5 text-[#365239] transition hover:border-[#5B7A5E]"
+                className="inline-flex min-h-11 items-center rounded-lg border border-[#D8CDBF] bg-white px-3.5 text-[#365239] transition hover:border-[#5B7A5E]"
               >
                 {label}
               </a>
@@ -181,10 +182,10 @@ export default function LivingTrustTexasPage() {
         </div>
       </header>
 
-      <article className="px-6 py-14 md:py-20">
+      <article className="px-5 sm:px-8 py-14 md:py-20">
         <div className="mx-auto max-w-3xl space-y-14">
           <section id="what-it-is">
-            <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2D2A26]">
+            <h2 className="font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] text-[#2D2A26]">
               What a Texas living trust is
             </h2>
             <div className="mt-5 space-y-4 leading-relaxed text-[#5B4F3E]">
@@ -219,7 +220,7 @@ export default function LivingTrustTexasPage() {
           </section>
 
           <section id="revocable-vs-irrevocable">
-            <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2D2A26]">
+            <h2 className="font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] text-[#2D2A26]">
               Revocable vs. irrevocable living trusts in Texas
             </h2>
             <p className="mt-4 leading-relaxed text-[#5B4F3E]">
@@ -271,7 +272,7 @@ export default function LivingTrustTexasPage() {
           </section>
 
           <section id="texas-alternatives">
-            <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2D2A26]">
+            <h2 className="font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] text-[#2D2A26]">
               What “avoiding probate” means in Texas (and Texas-specific alternatives)
             </h2>
             <div className="mt-5 space-y-4 leading-relaxed text-[#5B4F3E]">
@@ -378,7 +379,7 @@ export default function LivingTrustTexasPage() {
           </section>
 
           <section id="trust-vs-will">
-            <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2D2A26]">
+            <h2 className="font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] text-[#2D2A26]">
               Living trust vs. will in Texas
             </h2>
             <div className="mt-6 overflow-x-auto rounded-2xl border border-[#E8E0D6]">
@@ -432,7 +433,7 @@ export default function LivingTrustTexasPage() {
           </section>
 
           <section id="funding">
-            <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2D2A26]">
+            <h2 className="font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] text-[#2D2A26]">
               Funding, Texas homestead, and community property
             </h2>
             <div className="mt-5 space-y-4 leading-relaxed text-[#5B4F3E]">
@@ -477,7 +478,7 @@ export default function LivingTrustTexasPage() {
           </section>
 
           <section id="steps">
-            <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2D2A26]">
+            <h2 className="font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] text-[#2D2A26]">
               When a trust conversation is worth it—and 6 steps to prepare
             </h2>
             <ul className="mt-5 space-y-3 text-[#5B4F3E]">
@@ -504,7 +505,7 @@ export default function LivingTrustTexasPage() {
                 ["06", "Review after life events", "Recheck trust funding after buying property, refinancing, marriage, divorce, or birth."],
               ].map(([num, title, body]) => (
                 <div key={num} className="rounded-2xl border border-[#E8E0D6] bg-white p-5">
-                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#5B7A5E]">{num}</p>
+                  <p className="text-xs font-bold text-[#446348]">{num}</p>
                   <h3 className="mt-1.5 font-semibold text-[#2D2A26]">{title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#5B4F3E]">{body}</p>
                 </div>
@@ -520,7 +521,7 @@ export default function LivingTrustTexasPage() {
           </section>
 
           <section>
-            <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2D2A26]">
+            <h2 className="font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] text-[#2D2A26]">
               Limits that deserve plain language
             </h2>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -546,7 +547,7 @@ export default function LivingTrustTexasPage() {
           </section>
 
           <section id="faqs">
-            <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2D2A26]">
+            <h2 className="font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] text-[#2D2A26]">
               Frequently asked questions about living trusts in Texas
             </h2>
             <div className="mt-6 space-y-4">
@@ -571,7 +572,7 @@ export default function LivingTrustTexasPage() {
                 ["Texas estate-planning hub (wills, guardians, executors, POAs)", "/texas-estate-planning"],
               ].map(([label, href]) => (
                 <li key={href} className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#5B7A5E]" aria-hidden="true" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#446348]" aria-hidden="true" />
                   <Link href={href} className="font-semibold text-[#365239] underline underline-offset-2">
                     {label}
                   </Link>
@@ -581,7 +582,7 @@ export default function LivingTrustTexasPage() {
           </section>
 
           <section className="rounded-3xl bg-[#365239] p-7 text-white md:p-10">
-            <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold">
+            <h2 className="font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em]">
               Prepare a better attorney conversation
             </h2>
             <p className="mt-4 max-w-2xl leading-relaxed text-white/85">
@@ -598,7 +599,7 @@ export default function LivingTrustTexasPage() {
             </p>
             <Link
               href="/onboarding"
-              className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-[#2D2A26]"
+              className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-lg bg-white px-6 py-3 font-semibold text-[#2D2A26]"
             >
               Organize my decisions
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

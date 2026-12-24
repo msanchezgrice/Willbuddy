@@ -70,11 +70,11 @@ function PropertyMap({
           <h3 className="font-[family-name:var(--font-heading)] text-lg font-bold text-[#2D2A26]">
             {title}
           </h3>
-          <p className="mt-1 text-xs leading-relaxed text-[#7F7467]">
+          <p className="mt-1 text-xs leading-relaxed text-[#6F6455]">
             {subtitle}
           </p>
         </div>
-        <span className="rounded-full bg-[#F0EBE4] px-2.5 py-1 font-mono text-[11px] uppercase tracking-wide text-[#6A5D4E]">
+        <span className="rounded-full bg-[#F0EBE4] px-2.5 py-1 tabular-nums text-[11px] text-[#6A5D4E]">
           decedent&apos;s interest
         </span>
       </div>
@@ -104,12 +104,12 @@ function PropertyMap({
             />
             <div>
               <p className="font-semibold text-[#2D2A26]">{share.heir}</p>
-              <p className="mt-0.5 text-xs leading-relaxed text-[#7F7467]">
+              <p className="mt-0.5 text-xs leading-relaxed text-[#6F6455]">
                 {share.interest}
                 {share.detail ? ` · ${share.detail}` : ""}
               </p>
             </div>
-            <span className="font-mono text-sm font-bold text-[#304733]">
+            <span className="tabular-nums text-sm font-bold text-[#304733]">
               {Math.round(share.share * 100)}%
             </span>
           </li>
@@ -198,15 +198,15 @@ export function TexasIntestacyCalculator() {
   return (
     <div
       data-quiz-shell
-      className="scroll-mt-2 overflow-hidden rounded-2xl border border-[#D8CDBF] bg-[#FCFBF8] shadow-[0_24px_80px_rgba(68,54,41,0.10)] sm:rounded-[1.75rem]"
+      className="scroll-mt-2 overflow-hidden rounded-2xl border border-[#D8CDBF] bg-[#FCFBF8] shadow-[0_24px_80px_rgba(68,54,41,0.10)] sm:rounded-2xl"
     >
       <div className="grid lg:grid-cols-[0.82fr_1.18fr]">
         <section className="border-b border-[#D8CDBF] bg-[#F0EBE4]/70 p-4 sm:p-7 lg:border-b-0 lg:border-r">
           <div className="hidden sm:block">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-[#5B7A5E]">
+            <p className="tabular-nums text-xs font-semibold text-[#446348]">
               Family-tree inputs
             </p>
-            <h2 className="mt-3 font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2D2A26]">
+            <h2 className="mt-3 font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] text-[#2D2A26]">
               Who survives the person?
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#6A5D4E]">
@@ -232,7 +232,7 @@ export function TexasIntestacyCalculator() {
                       : "Is there at least one parent, sibling, or descendant of a sibling?"}
               </legend>
               {currentQuestion === "shared" && (
-                <p className="mt-2 text-xs leading-relaxed text-[#7F7467]">
+                <p className="mt-2 text-xs leading-relaxed text-[#6F6455]">
                   Select no if either spouse has a child from another relationship.
                 </p>
               )}
@@ -309,7 +309,7 @@ export function TexasIntestacyCalculator() {
                 <p className="font-[family-name:var(--font-heading)] text-xl font-bold text-[#2D2A26]">
                   The property map starts blank.
                 </p>
-                <p className="mt-3 text-sm leading-relaxed text-[#7F7467]">
+                <p className="mt-3 text-sm leading-relaxed text-[#6F6455]">
                   That is intentional: Texas uses different branches for
                   community property, separate personal property, and separate
                   real property. Answer the family questions to reveal them.
@@ -320,10 +320,10 @@ export function TexasIntestacyCalculator() {
             <div>
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <p className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-[#5B7A5E]">
+                  <p className="tabular-nums text-xs font-semibold text-[#446348]">
                     Simplified statutory map
                   </p>
-                  <h2 className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2D2A26]">
+                  <h2 className="mt-2 font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] text-[#2D2A26]">
                     Three property branches
                   </h2>
                 </div>
@@ -373,8 +373,8 @@ export function TexasIntestacyCalculator() {
                         <li key={caveat}>{caveat}</li>
                       ))}
                     </ul>
-                    <p className="mt-3 font-mono text-[11px] text-[#735239]">
-                      Branches used: {result.sections.join(" · ")}
+                    <p className="mt-3 tabular-nums text-[11px] text-[#735239]">
+                      Branches used: {result.sections.join(", ")}
                     </p>
                   </div>
                 </div>

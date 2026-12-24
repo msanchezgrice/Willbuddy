@@ -17,7 +17,7 @@ const checks = [
     expectStatus: [200],
     includes: [
       "WillBuddy",
-      "Talk it through or answer step by step.",
+      "Put your wishes in writing, one question at a time.",
       "/contact",
       "/privacy",
       "/refunds",

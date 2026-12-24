@@ -30,4 +30,4 @@ Updated: 2026-06-27
 
 ## Usage
 
-Use the PNG files for platform upload. Keep the SVG files as editable sources. Do not post publicly from these assets until Miguel approves the specific profile or post action.
+Use the PNG files for platform upload. Keep the SVG files as editable sources. Do not post publicly from these assets until the owner approves the specific profile or post action.

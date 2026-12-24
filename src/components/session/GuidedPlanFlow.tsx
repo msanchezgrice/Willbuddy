@@ -65,10 +65,10 @@ function AnswerField({
             return (
               <label
                 key={option.value}
-                className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border px-4 py-3 text-sm font-medium transition-colors ${
+                className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-base font-medium transition-colors ${
                   checked
                     ? 'border-[#5B7A5E] bg-[#F4F7F3] text-[#2D2A26]'
-                    : 'border-[#D8CDBF] bg-white text-[#5B4F3E] hover:border-[#5B7A5E]/60'
+                    : 'border-[#A99D8B] bg-white text-[#5B4F3E] hover:border-moss'
                 }`}
               >
                 <input
@@ -89,7 +89,7 @@ function AnswerField({
   }
 
   const sharedClass =
-    'mt-6 w-full rounded-2xl border border-[#D8CDBF] bg-white px-4 py-3.5 text-base text-[#2D2A26] outline-none transition focus:border-[#5B7A5E] focus:ring-2 focus:ring-[#5B7A5E]/15';
+    'mt-6 w-full rounded-lg border border-[#A99D8B] bg-white px-4 py-3.5 text-base text-[#2D2A26] outline-none transition focus:border-[#5B7A5E] focus:ring-2 focus:ring-[#5B7A5E]/15';
 
   if (question.input === 'textarea') {
     return (
@@ -167,6 +167,8 @@ export default function GuidedPlanFlow() {
   }, [decisions, isSessionReady, questions]);
 
   useEffect(() => {
+    // The saved answer arrives from the server or cache after first render.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setValue(saved?.value ?? '');
     setReasoning(saved?.reasoning ?? '');
     headingRef.current?.focus();
@@ -331,28 +333,24 @@ export default function GuidedPlanFlow() {
     <main className="min-h-[100dvh] bg-[#FAF8F5] px-4 py-5 sm:px-6 sm:py-8">
       <div className="mx-auto max-w-2xl">
         <header className="mb-5 flex items-center justify-between gap-3">
-          <button
-            type="button"
-            disabled
-            className="min-h-11 cursor-not-allowed rounded-full px-3 text-sm font-semibold text-[#9B8E7E]"
-          >
-            Voice temporarily unavailable
-          </button>
+          <span className="font-display text-xl font-bold text-[#2D2A26]">
+            WillBuddy
+          </span>
           <button
             type="button"
             onClick={() => void saveDraftAndExit()}
             disabled={saving}
-            className="min-h-11 rounded-full px-3 text-sm font-semibold text-[#5B4F3E] hover:bg-[#F0EBE4]"
+            className="-mr-3 min-h-11 rounded-lg px-3 text-[15px] font-semibold text-[#5B4F3E] hover:bg-[#F0EBE4]"
           >
             Save &amp; exit
           </button>
         </header>
 
-        <section className="rounded-[1.75rem] border border-[#D8CDBF] bg-[#FDFCFA] p-5 shadow-sm sm:p-8">
+        <section className="rounded-2xl border border-[#D8CDBF] bg-white p-5 sm:p-8">
           <div className="mb-5">
-            <div className="flex items-center justify-between gap-3 text-xs text-[#6B5D4D]">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 text-[13px] text-[#6B5D4D]">
               <span>About {TOTAL_PLAN_ESTIMATED_MINUTES} minutes total</span>
-              <span>≤{MAX_SECTION_ESTIMATED_MINUTES} min per section</span>
+              <span>{MAX_SECTION_ESTIMATED_MINUTES} minutes or less per section</span>
             </div>
             <nav
               aria-label="Plan sections"
@@ -370,9 +368,9 @@ export default function GuidedPlanFlow() {
                     onClick={() => moveToSection(section)}
                     disabled={saving || active}
                     aria-current={active ? 'step' : undefined}
-                    className={`min-h-10 shrink-0 rounded-full border px-3 text-xs font-semibold transition ${
+                    className={`min-h-11 shrink-0 rounded-lg border px-3 text-sm font-semibold transition ${
                       active
-                        ? 'border-[#5B7A5E] bg-[#5B7A5E] text-white'
+                        ? 'border-pine bg-pine text-white'
                         : hasAnswer
                           ? 'border-[#A9BCA9] bg-[#F4F7F3] text-[#446348] hover:border-[#5B7A5E]'
                           : 'border-[#D8CDBF] bg-white text-[#6B5D4D] hover:border-[#5B7A5E]'
@@ -387,18 +385,15 @@ export default function GuidedPlanFlow() {
 
           <QuizProgress current={step + 1} total={questions.length} label="Plan question" />
 
-          <p className="mt-7 text-xs font-semibold uppercase tracking-[0.16em] text-[#5B7A5E]">
-            {sectionLabel(question.section)}
-          </p>
           <h1
             ref={headingRef}
             tabIndex={-1}
-            className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-bold leading-tight text-[#2D2A26] outline-none sm:text-3xl"
+            className="mt-7 font-display text-2xl leading-snug tracking-[-0.01em] text-[#2D2A26] outline-none sm:text-[2rem]"
           >
             {question.prompt}
           </h1>
           {question.help && (
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#6B5D4D]">
+            <p className="mt-3 max-w-xl leading-relaxed text-[#5B4F3E]">
               {question.help}
             </p>
           )}
@@ -429,7 +424,7 @@ export default function GuidedPlanFlow() {
                 htmlFor="guided-reasoning"
                 className="text-sm font-semibold text-[#5B4F3E]"
               >
-                Why does this feel right? <span className="font-normal text-[#9B8E7E]">(optional)</span>
+                Why does this feel right? <span className="font-normal text-[#6F6455]">(optional)</span>
               </label>
               <textarea
                 id="guided-reasoning"
@@ -437,7 +432,7 @@ export default function GuidedPlanFlow() {
                 onChange={(event) => setReasoning(event.target.value)}
                 rows={3}
                 placeholder="A short reason will help when you review or compare answers later."
-                className="mt-2 w-full resize-y rounded-2xl border border-[#D8CDBF] bg-white px-4 py-3 text-sm text-[#2D2A26] outline-none focus:border-[#5B7A5E] focus:ring-2 focus:ring-[#5B7A5E]/15"
+                className="mt-2 w-full resize-y rounded-lg border border-[#A99D8B] bg-white px-4 py-3 text-base text-[#2D2A26] outline-none focus:border-[#5B7A5E] focus:ring-2 focus:ring-[#5B7A5E]/15"
               />
             </div>
           )}
@@ -447,7 +442,7 @@ export default function GuidedPlanFlow() {
               type="button"
               onClick={skipSectionForNow}
               disabled={saving}
-              className="mt-5 min-h-11 rounded-full px-3 text-sm font-semibold text-[#6B5D4D] underline decoration-[#B9AA98] underline-offset-4 hover:text-[#2D2A26] disabled:opacity-50"
+              className="mt-5 min-h-11 text-[15px] font-semibold text-[#5B4F3E] underline decoration-[#B9AA98] underline-offset-4 hover:text-[#2D2A26] disabled:opacity-50"
             >
               Skip this section for now
             </button>
@@ -468,9 +463,9 @@ export default function GuidedPlanFlow() {
           />
         </section>
 
-        <p className="mx-auto mt-5 max-w-xl text-center text-xs leading-relaxed text-[#9B8E7E]">
-          Answers save to the same private plan as the voice conversation. Do not
-          enter passwords, account numbers, private keys, or other secrets.
+        <p className="mx-auto mt-5 max-w-xl text-center text-sm leading-relaxed text-[#6F6455]">
+          Each answer saves to your private plan when you continue. Do not enter
+          passwords, account numbers, private keys, or other secrets.
         </p>
       </div>
     </main>

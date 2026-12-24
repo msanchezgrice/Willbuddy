@@ -1,8 +1,8 @@
 export const siteConfig = {
   name: "WillBuddy",
-  title: "WillBuddy - Voice-First Estate Planning",
+  title: "WillBuddy: Texas estate planning, one question at a time",
   description:
-    "Talk through wills, guardianship, healthcare wishes, and powers of attorney by voice, then bring organized Texas draft documents to an attorney.",
+    "Answer plain-English questions about guardians, property, healthcare, and finances, then bring organized Texas draft documents to an attorney. Free to plan, $49 for the drafts.",
   url: getSiteUrl(),
 };
 

@@ -6,7 +6,7 @@ import { OnboardingFlow } from "./OnboardingFlow";
 export const metadata: Metadata = {
   title: "Get started",
   description:
-    "Answer a few quick questions and create your free WillBuddy account to start your Texas estate plan by voice.",
+    "Answer a few quick questions and create your free WillBuddy account to start your Texas estate plan.",
   robots: { index: false, follow: true },
 };
 

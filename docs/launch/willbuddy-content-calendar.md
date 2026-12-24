@@ -2,7 +2,7 @@
 
 Updated: 2026-06-27
 
-This is the shared Warm Start `contentCalendarPath` for post-launch recurring automations. It points each recurring content surface to the most specific launch artifact while preserving the approval gate: do not publish posts, start recurring automations, or mutate provider accounts until Miguel explicitly approves post-launch recurring activation.
+This is the shared Warm Start `contentCalendarPath` for post-launch recurring automations. It points each recurring content surface to the most specific launch artifact while preserving the approval gate: do not publish posts, start recurring automations, or mutate provider accounts until the owner explicitly approves post-launch recurring activation.
 
 ## Source Files
 
@@ -26,4 +26,4 @@ This is the shared Warm Start `contentCalendarPath` for post-launch recurring au
 - Facebook: no verified owned page URL or stable page ID.
 - YouTube: no verified owned channel. `https://www.youtube.com/@mywillbuddy` returned 404 on 2026-06-27.
 
-Keep recurring social automations disabled until those primitives are verified and Miguel approves activation.
+Keep recurring social automations disabled until those primitives are verified and the owner approves activation.

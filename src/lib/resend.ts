@@ -20,13 +20,16 @@ export function getSupportEmail(): string {
   return process.env.SUPPORT_EMAIL ?? "support@mywillbuddy.com";
 }
 
-/** Where inbound mail to support@ / hello@ is forwarded. */
-export function getInboundForwardTo(): string {
-  return (
-    process.env.INBOUND_FORWARD_TO ??
-    process.env.SUPPORT_EMAIL ??
-    "msanchezgrice@gmail.com"
-  );
+/**
+ * Where inbound mail to support@ / hello@ is forwarded. There is no default:
+ * falling back to a @mywillbuddy.com address would forward mail to itself.
+ */
+export function getInboundForwardTo(): string | null {
+  const configured = (
+    process.env.INBOUND_FORWARD_TO ?? process.env.SUPPORT_EMAIL
+  )?.trim();
+  if (!configured || /@mywillbuddy\.com>?$/i.test(configured)) return null;
+  return configured;
 }
 
 /**

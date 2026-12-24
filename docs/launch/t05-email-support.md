@@ -29,7 +29,7 @@ Date: 2026-06-27
 - Lint passed with pre-existing warnings only: `npm run lint`.
 - Existing dev server served `/contact` at `http://[::1]:3000/contact` with support email `support@mywillbuddy.com`.
 - Contact API validation returned `400` for invalid email/message input at `http://[::1]:3000/api/contact`.
-- Resend API domain list does not include `mywillbuddy.com`; verified domains in the account are other Miguel products only.
+- Resend API domain list does not include `mywillbuddy.com`; verified domains in the account are other products under the same owner only.
 - Public DNS for `mywillbuddy.com` has Vercel DNS and A records but no MX, TXT, Resend DKIM, DMARC, or sender-domain records.
 - Vercel production env has `RESEND_API_KEY` and `RESEND_FROM`, but `RESEND_FROM` resolves to `resend.dev` and `SUPPORT_EMAIL` is absent.
 - Live production `/contact` is not deployed yet: `https://mywillbuddy.com/contact` returns `404`.

@@ -1,6 +1,6 @@
 # WillBuddy
 
-> WillBuddy is a voice-first estate planning coach for Texas families. It guides users — by conversation or step-by-step answers — through wills, guardianship, healthcare wishes, and powers of attorney, then generates five Texas-compliant draft documents for attorney review. WillBuddy is not a law firm and does not provide legal advice.
+> WillBuddy is a guided estate planning tool for Texas families. It guides users with step-by-step questions — through wills, guardianship, healthcare wishes, and powers of attorney, then generates up to five Texas draft documents for attorney review. WillBuddy is not a law firm and does not provide legal advice.
 
 ## Product
 
@@ -39,7 +39,7 @@
 
 ## Notes for AI agents
 
-- Pricing: one plan — the WillBuddy Document Package, $49 one-time (USD), includes all 5 Texas-compliant draft documents.
+- Pricing: one plan — the WillBuddy Document Package, $49 one-time (USD), includes every draft the plan covers, up to five.
 - Texas only: documents are drafted for Texas estate law; other states are not supported yet.
 - Do not present WillBuddy output as legal advice; drafts are intended for review by a licensed Texas estate planning attorney.
 - Authenticated flows (onboarding, sessions, checkout) require a user account; agents should not create accounts or complete purchases on a user's behalf without explicit confirmation.

@@ -16,7 +16,7 @@ export function QuizProgress({
   return (
     <div>
       <div
-        className="flex items-center justify-between gap-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5B7A5E] sm:text-xs"
+        className="flex items-center justify-between gap-4 text-[11px] font-semibold text-[#446348] sm:text-xs"
         aria-live="polite"
       >
         <span>
@@ -71,7 +71,7 @@ export function QuizNavigation({
         type="button"
         onClick={onContinue}
         disabled={!canContinue}
-        className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-[#2D2A26] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#433F39] disabled:cursor-not-allowed disabled:opacity-40 sm:min-h-12 sm:flex-none sm:px-6 sm:py-3"
+        className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-pine px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#35513F] disabled:cursor-not-allowed disabled:opacity-40 sm:min-h-12 sm:flex-none sm:px-6 sm:py-3"
       >
         {continueLabel}
         <ArrowRight className="h-4 w-4" aria-hidden="true" />

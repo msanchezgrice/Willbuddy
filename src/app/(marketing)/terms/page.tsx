@@ -5,7 +5,8 @@ import { getSupportEmail } from "@/lib/resend";
 export const metadata: Metadata = {
   title: "Terms of Service",
   description:
-    "WillBuddy terms for voice-first estate planning preparation and draft documents.",
+    "WillBuddy terms for Texas estate planning preparation and draft documents.",
+  alternates: { canonical: "/terms" },
 };
 
 const updated = "June 27, 2026";
@@ -14,15 +15,15 @@ export default function TermsPage() {
   const supportEmail = getSupportEmail();
 
   return (
-    <main className="flex-1 px-6 py-16 md:py-24">
+    <main className="flex-1 px-5 sm:px-8 py-10 md:py-16">
       <article className="mx-auto max-w-3xl">
-        <p className="mb-4 text-sm uppercase tracking-widest text-[#9B8E7E]">
+        <p className="mb-4 text-sm text-[#6F6455]">
           Terms
         </p>
-        <h1 className="mb-4 font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2D2A26] md:text-4xl">
+        <h1 className="mb-4 font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] text-[#2D2A26] md:text-4xl">
           Terms of Service
         </h1>
-        <p className="mb-10 text-sm text-[#9B8E7E]">Last updated {updated}</p>
+        <p className="mb-10 text-sm text-[#6F6455]">Last updated {updated}</p>
 
         <div className="space-y-8 text-sm leading-relaxed text-[#5B4F3E] md:text-base">
           <section>

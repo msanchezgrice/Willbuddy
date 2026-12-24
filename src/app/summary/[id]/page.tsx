@@ -6,6 +6,7 @@ import { createServiceClient } from "@/lib/supabase/server";
 import { getDocumentCompleteness } from "@/lib/documents/generator";
 import { isSessionPaid, verifyAndRecordCheckout } from "@/lib/payments";
 import { docsForPlan, resolvePlan } from "@/lib/sections/plan";
+import { decisionLabel } from "@/lib/sections/decision-label";
 import { DOC_TYPE_LABELS } from "@/types";
 import type { DocType, Decision, Section } from "@/types";
 import { SummaryActions } from "./summary-client";
@@ -102,26 +103,27 @@ export default async function SummaryPage({ params, searchParams }: Props) {
   return (
     <main className="min-h-screen bg-[#FAF8F5]">
       {/* Account bar */}
-      <div className="flex items-center justify-between border-b border-[#E8E0D6] bg-white px-6 py-3">
+      <div className="border-b border-[#E8E0D6] bg-white px-5 sm:px-8">
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between">
         <Link
           href="/"
-          className="font-[family-name:var(--font-heading)] text-base font-bold text-[#2D2A26]"
+          className="font-[family-name:var(--font-heading)] text-xl font-bold text-[#2D2A26]"
         >
           WillBuddy
         </Link>
-        <UserButton />
+          <UserButton />
+        </div>
       </div>
 
-      {/* Hero / completion message */}
-      <div className="bg-[#5B7A5E] text-white py-16 px-6">
-        <div className="max-w-3xl mx-auto text-center">
-          <div className="text-4xl mb-4">&#127881;</div>
-          <h1 className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl font-bold mb-4">
-            You just did something most families never do.
+      <div className="bg-pine px-5 py-14 text-[#DCE2DA] sm:px-8 md:py-20">
+        <div className="mx-auto max-w-5xl">
+          <h1 className="max-w-3xl font-display text-3xl leading-tight tracking-[-0.015em] text-white md:text-5xl">
+            Your decisions, in one place
           </h1>
-          <p className="text-lg text-white/90 leading-relaxed max-w-xl mx-auto">
-            You worked through the questions and made real decisions about what matters most.
-            Your draft estate plan documents are ready for attorney review.
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed">
+            You worked through the questions. Check each answer below and change
+            anything that isn&apos;t right, then take your drafts to a Texas
+            attorney to review and finalize.
           </p>
         </div>
       </div>
@@ -130,15 +132,15 @@ export default async function SummaryPage({ params, searchParams }: Props) {
       <DecisionEditor decisions={allDecisions} sessionId={sessionId} />
 
       {/* Document cards */}
-      <div className="max-w-5xl mx-auto px-6 py-12">
-        <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#5B4F3E] mb-8">
-          Your Documents
+      <div className="mx-auto w-full max-w-[68rem] px-5 py-12 sm:px-8">
+        <h2 className="font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] text-[#2D2A26]">
+          Your drafts
         </h2>
 
-        <p className="text-sm text-[#9B8E7E] mb-8 max-w-2xl">
+        <p className="mb-8 mt-3 max-w-2xl leading-relaxed text-[#5B4F3E]">
           {paid
             ? "Download everything as one PDF, or grab individual documents to send to your attorney."
-            : "Unlock to download a combined PDF or individual documents for each part of your plan."}
+            : "This is what your answers cover so far. Payment gets you one combined PDF, or a separate PDF for each draft."}
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
@@ -149,27 +151,27 @@ export default async function SummaryPage({ params, searchParams }: Props) {
             return (
               <div
                 key={docType}
-                className="bg-white rounded-xl border border-[#E8E0D6] p-6 shadow-sm"
+                className="flex flex-col rounded-2xl border border-[#DDD4C7] bg-white p-6"
               >
                 <div className="flex items-start justify-between mb-3">
                   <h3 className="font-[family-name:var(--font-heading)] text-lg font-bold text-[#5B4F3E]">
                     {DOC_TYPE_LABELS[docType]}
                   </h3>
                   <span
-                    className={`text-xs font-semibold px-2.5 py-1 rounded-full ${
+                    className={`shrink-0 rounded-md px-2.5 py-1 text-[13px] font-semibold ${
                       isComplete
-                        ? "bg-[#5B7A5E]/10 text-[#5B7A5E]"
-                        : "bg-amber-100 text-amber-700"
+                        ? "bg-[#5B7A5E]/10 text-[#446348]"
+                        : "bg-amber-100 text-amber-900"
                     }`}
                   >
-                    {isComplete ? "Complete" : "Needs Discussion"}
+                    {isComplete ? "Answers complete" : "Answers missing"}
                   </span>
                 </div>
 
                 {!isComplete && missing.length > 0 && (
                   <div className="mb-3">
-                    <p className="text-xs text-amber-600 font-medium mb-1">Missing:</p>
-                    <ul className="text-xs text-[#9B8E7E] space-y-0.5">
+                    <p className="mb-1 text-sm font-semibold text-amber-900">Still needed</p>
+                    <ul className="space-y-0.5 text-sm text-[#5B4F3E]">
                       {missing.map((item) => (
                         <li key={item}>&#8226; {item}</li>
                       ))}
@@ -180,7 +182,8 @@ export default async function SummaryPage({ params, searchParams }: Props) {
                 {/* Key decisions for this doc */}
                 <KeyDecisions docType={docType} decisions={allDecisions} />
 
-                <div className="mt-4 pt-4 border-t border-[#E8E0D6]">
+                {paid && (
+                <div className="mt-auto pt-5">
                   <DocumentDownloadButton
                     sessionId={sessionId}
                     docType={docType}
@@ -188,6 +191,7 @@ export default async function SummaryPage({ params, searchParams }: Props) {
                     isPaid={paid}
                   />
                 </div>
+                )}
               </div>
             );
           })}
@@ -210,34 +214,34 @@ export default async function SummaryPage({ params, searchParams }: Props) {
         />
 
         {/* Lawyer referral section */}
-        <div className="mt-16 bg-white rounded-xl border border-[#E8E0D6] p-8 text-center">
-          <h2 className="font-[family-name:var(--font-heading)] text-xl font-bold text-[#5B4F3E] mb-3">
-            Ready for the next step?
+        <div className="mt-12 rounded-2xl bg-[#F0EBE4] p-6 sm:p-10">
+          <h2 className="font-[family-name:var(--font-heading)] mb-3 text-2xl tracking-[-0.015em] text-[#2D2A26]">
+            Next, take the drafts to an attorney
           </h2>
-          <p className="text-[#9B8E7E] mb-6 max-w-lg mx-auto leading-relaxed">
+          <p className="mb-6 max-w-2xl leading-relaxed text-[#5B4F3E]">
             These are draft documents. A licensed Texas estate planning attorney should
-            review and finalize them before signing. This ensures everything is legally
-            sound and tailored to your situation.
+            review and finalize them before signing. They can tailor the
+            wording to your situation and oversee signing.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col gap-3 sm:flex-row">
             <a
               href="https://www.texasbar.com/AM/Template.cfm?Section=Find_A_Lawyer&Template=/CustomSource/MemberDirectory/MemberDirectory.cfm"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block bg-[#5B4F3E] hover:bg-[#4A3F31] text-white font-semibold px-8 py-3 rounded-full transition-colors"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-pine px-6 font-semibold text-white transition-colors hover:bg-[#35513F]"
             >
-              Find a Texas Estate Attorney
+              Find a Texas attorney
             </a>
             <a
               href="https://www.nolo.com/legal-encyclopedia/texas-estate-planning"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block border-2 border-[#E8E0D6] hover:border-[#9B8E7E] text-[#5B4F3E] font-semibold px-8 py-3 rounded-full transition-colors"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border-[1.5px] border-pine bg-white px-6 font-semibold text-pine transition-colors hover:bg-[#F0EBE4]"
             >
-              Learn About Texas Estate Law
+              Read about Texas estate law
             </a>
           </div>
-          <p className="text-xs text-[#9B8E7E] mt-6">
+          <p className="mt-6 text-sm text-[#6F6455]">
             WillBuddy is not a law firm and does not provide legal advice.
           </p>
         </div>
@@ -294,12 +298,12 @@ function KeyDecisions({
 
   return (
     <div className="mt-3 pt-3 border-t border-[#F0EBE4]">
-      <p className="text-xs font-semibold text-[#5B4F3E] mb-2">Key Decisions:</p>
+      <p className="mb-2 text-sm font-semibold text-[#5B4F3E]">From your answers</p>
       <ul className="space-y-1.5">
         {matching.map((dec) => (
           <li key={dec.id} className="flex items-start gap-2">
             <span
-              className={`mt-1 w-1.5 h-1.5 rounded-full shrink-0 ${
+              className={`mt-2 size-1.5 shrink-0 rounded-full ${
                 dec.confidence === "decisive"
                   ? "bg-[#5B7A5E]"
                   : dec.confidence === "needs_discussion"
@@ -307,9 +311,9 @@ function KeyDecisions({
                     : "bg-red-400"
               }`}
             />
-            <span className="text-xs text-[#5A5248]">
-              <span className="font-medium capitalize">
-                {dec.key.replace(/_/g, " ")}:
+            <span className="text-sm leading-relaxed text-[#5B4F3E]">
+              <span className="inline-block font-semibold first-letter:uppercase">
+                {decisionLabel(dec.key)}:
               </span>{" "}
               {dec.value.length > 80 ? dec.value.slice(0, 80) + "..." : dec.value}
             </span>

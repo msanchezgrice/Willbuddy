@@ -66,6 +66,11 @@ export async function POST(request: NextRequest) {
   }
 
   const forwardTo = getInboundForwardTo();
+  if (!forwardTo) {
+    // A 5xx makes Resend retry, so mail is delivered once this is configured.
+    console.error("[resend/webhook] INBOUND_FORWARD_TO not set to an external inbox");
+    return NextResponse.json({ error: "Forwarding not configured" }, { status: 503 });
+  }
   const { data, error } = await resend.emails.receiving.forward({
     emailId: event.data.email_id,
     to: forwardTo,

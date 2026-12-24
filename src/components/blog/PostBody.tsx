@@ -4,7 +4,7 @@ import type { Components } from "react-markdown";
 
 const components: Components = {
   h2: ({ children }) => (
-    <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2D2A26] mt-12 mb-4">
+    <h2 className="font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] text-[#2D2A26] mt-12 mb-4">
       {children}
     </h2>
   ),
@@ -17,12 +17,12 @@ const components: Components = {
     <p className="text-[#3D3A35] leading-relaxed mb-5">{children}</p>
   ),
   ul: ({ children }) => (
-    <ul className="list-disc pl-6 space-y-2 mb-5 text-[#3D3A35] marker:text-[#5B7A5E]">
+    <ul className="list-disc pl-6 space-y-2 mb-5 text-[#3D3A35] marker:text-[#446348]">
       {children}
     </ul>
   ),
   ol: ({ children }) => (
-    <ol className="list-decimal pl-6 space-y-2 mb-5 text-[#3D3A35] marker:text-[#5B7A5E]">
+    <ol className="list-decimal pl-6 space-y-2 mb-5 text-[#3D3A35] marker:text-[#446348]">
       {children}
     </ol>
   ),
@@ -34,7 +34,7 @@ const components: Components = {
   a: ({ href, children }) => (
     <a
       href={href}
-      className="text-[#5B7A5E] underline underline-offset-2 hover:text-[#4A6A4D]"
+      className="text-[#446348] underline underline-offset-2 hover:text-[#4A6A4D]"
       target={href?.startsWith("http") ? "_blank" : undefined}
       rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
     >

@@ -99,6 +99,7 @@ export const metadata: Metadata = {
     publishedTime: publishedOn,
     modifiedTime: publishedOn,
     authors: ["WillBuddy Editorial Team"],
+    images: ["/opengraph-image"],
   },
 };
 
@@ -174,19 +175,19 @@ export default function TexasEstatePlanningPage() {
         }}
       />
 
-      <section className="border-b border-[#E8E0D6] bg-[#F0EBE4]/55 px-6 py-16 md:py-24">
+      <section className="border-b border-[#E8E0D6] bg-[#F0EBE4]/55 px-5 sm:px-8 py-16 md:py-24">
         <div className="mx-auto max-w-4xl">
-          <nav aria-label="Breadcrumb" className="mb-7 text-sm text-[#7F7467]">
+          <nav aria-label="Breadcrumb" className="mb-7 text-sm text-[#6F6455]">
             <Link href="/" className="hover:text-[#2D2A26]">
               Home
             </Link>{" "}
             <span aria-hidden="true">/</span>{" "}
             <span>Texas estate planning</span>
           </nav>
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#5B7A5E]">
+          <p className="text-sm font-semibold text-[#446348]">
             Texas planning library
           </p>
-          <h1 className="mt-4 max-w-3xl font-[family-name:var(--font-heading)] text-4xl font-bold leading-tight text-[#2D2A26] md:text-6xl">
+          <h1 className="mt-4 max-w-3xl font-[family-name:var(--font-heading)] text-4xl tracking-[-0.015em] leading-tight text-[#2D2A26] md:text-5xl">
             Build the decisions before you build the documents.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#5B4F3E]">
@@ -203,13 +204,13 @@ export default function TexasEstatePlanningPage() {
         </div>
       </section>
 
-      <section className="px-6 py-16 md:py-24">
+      <section className="px-5 sm:px-8 py-16 md:py-24">
         <div className="mx-auto max-w-4xl">
           <div className="max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#5B7A5E]">
+            <p className="text-sm font-semibold text-[#446348]">
               The legal foundation
             </p>
-            <h2 className="mt-3 font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2D2A26]">
+            <h2 className="mt-3 font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] text-[#2D2A26]">
               Seven connected decisions
             </h2>
             <p className="mt-5 leading-relaxed text-[#5B4F3E]">
@@ -304,13 +305,13 @@ export default function TexasEstatePlanningPage() {
         </div>
       </section>
 
-      <section className="bg-[#F0EBE4]/55 px-6 py-16 md:py-20">
+      <section className="bg-[#F0EBE4]/55 px-5 sm:px-8 py-16 md:py-20">
         <div className="mx-auto grid max-w-4xl gap-10 md:grid-cols-[1.1fr_0.9fr]">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#5B7A5E]">
+            <p className="text-sm font-semibold text-[#446348]">
               Online wills in Texas
             </p>
-            <h2 className="mt-3 font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2D2A26]">
+            <h2 className="mt-3 font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] text-[#2D2A26]">
               The screen is not the signing ceremony.
             </h2>
             <p className="mt-5 leading-relaxed text-[#5B4F3E]">
@@ -351,7 +352,7 @@ export default function TexasEstatePlanningPage() {
                 "Questions about business interests, out-of-state property, taxes, or benefits",
               ].map((item) => (
                 <li key={item} className="flex gap-3">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#5B7A5E]" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#446348]" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -360,27 +361,27 @@ export default function TexasEstatePlanningPage() {
         </div>
       </section>
 
-      <section className="px-6 py-16 md:py-24">
+      <section className="px-5 sm:px-8 py-16 md:py-24">
         <div className="mx-auto max-w-4xl">
           <div className="flex items-end justify-between gap-6">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#5B7A5E]">
+              <p className="text-sm font-semibold text-[#446348]">
                 Go deeper
               </p>
-              <h2 className="mt-3 font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2D2A26]">
+              <h2 className="mt-3 font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] text-[#2D2A26]">
                 Six Texas decision guides
               </h2>
             </div>
-            <BookOpen className="hidden h-8 w-8 text-[#9B8E7E] md:block" />
+            <BookOpen className="hidden h-8 w-8 text-[#6F6455] md:block" />
           </div>
           <div className="mt-9 grid gap-5 md:grid-cols-2">
             {guides.map((guide) => (
               <Link
                 key={guide.href}
                 href={guide.href}
-                className="group rounded-2xl border border-[#E8E0D6] bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-md"
+                className="group rounded-2xl border border-[#E8E0D6] bg-white p-6 transition hover:shadow-md"
               >
-                <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#5B7A5E]">
+                <p className="text-xs font-semibold text-[#446348]">
                   {guide.eyebrow}
                 </p>
                 <h3 className="mt-2 font-[family-name:var(--font-heading)] text-xl font-bold text-[#2D2A26] group-hover:text-[#4A6A4D]">
@@ -389,7 +390,7 @@ export default function TexasEstatePlanningPage() {
                 <p className="mt-3 text-sm leading-relaxed text-[#5B4F3E]">
                   {guide.description}
                 </p>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#5B7A5E]">
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#446348]">
                   Read the guide
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </span>
@@ -399,12 +400,12 @@ export default function TexasEstatePlanningPage() {
         </div>
       </section>
 
-      <section className="border-y border-[#E8E0D6] bg-[#F7F4F0] px-6 py-16 md:py-20">
+      <section className="border-y border-[#E8E0D6] bg-[#F7F4F0] px-5 sm:px-8 py-16 md:py-20">
         <div className="mx-auto max-w-4xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#5B7A5E]">
+          <p className="text-sm font-semibold text-[#446348]">
             Put the guide to work
           </p>
-          <h2 className="mt-3 font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2D2A26]">
+          <h2 className="mt-3 font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] text-[#2D2A26]">
             Free calculators and decision tools
           </h2>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
@@ -416,9 +417,9 @@ export default function TexasEstatePlanningPage() {
               ["Understand living trusts in Texas", "/guides/living-trust-texas"],
               ["Examine living-trust cost ranges", "/guides/living-trust-cost-texas"],
             ].map(([label, href]) => (
-              <Link key={href} href={href} className="flex items-center justify-between gap-4 rounded-xl border border-[#E8E0D6] bg-white px-5 py-4 font-semibold text-[#2D2A26] transition hover:-translate-y-0.5 hover:shadow-sm">
+              <Link key={href} href={href} className="flex items-center justify-between gap-4 rounded-xl border border-[#E8E0D6] bg-white px-5 py-4 font-semibold text-[#2D2A26] transition hover:shadow-sm">
                 <span>{label}</span>
-                <ArrowRight className="h-4 w-4 shrink-0 text-[#5B7A5E]" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 shrink-0 text-[#446348]" aria-hidden="true" />
               </Link>
             ))}
           </div>
@@ -428,9 +429,9 @@ export default function TexasEstatePlanningPage() {
         </div>
       </section>
 
-      <section className="border-y border-[#E8E0D6] bg-white px-6 py-16 md:py-20">
+      <section className="border-y border-[#E8E0D6] bg-white px-5 sm:px-8 py-16 md:py-20">
         <div className="mx-auto max-w-3xl">
-          <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2D2A26]">
+          <h2 className="font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] text-[#2D2A26]">
             Frequently asked questions
           </h2>
           <div className="mt-7 space-y-4">
@@ -449,7 +450,7 @@ export default function TexasEstatePlanningPage() {
                   href={faq.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-[#5B7A5E] underline underline-offset-2"
+                  className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-[#446348] underline underline-offset-2"
                 >
                   {faq.sourceLabel}
                   <ExternalLink className="h-3.5 w-3.5" />
@@ -460,9 +461,9 @@ export default function TexasEstatePlanningPage() {
         </div>
       </section>
 
-      <section className="px-6 py-16 md:py-20">
-        <div className="mx-auto max-w-3xl rounded-3xl bg-[#5B7A5E] px-7 py-10 text-center text-white md:px-12">
-          <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold md:text-3xl">
+      <section className="px-5 sm:px-8 py-16 md:py-20">
+        <div className="mx-auto max-w-3xl rounded-3xl bg-pine px-7 py-10 text-center text-white md:px-12">
+          <h2 className="font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] md:text-3xl">
             Turn the checklist into an attorney conversation.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/90">
@@ -472,7 +473,7 @@ export default function TexasEstatePlanningPage() {
           </p>
           <Link
             href="/onboarding"
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-7 py-3 font-semibold text-[#2D2A26] transition hover:-translate-y-0.5"
+            className="mt-6 inline-flex items-center gap-2 rounded-lg bg-white px-7 py-3 font-semibold text-[#2D2A26] transition"
           >
             Organize my decisions
             <ArrowRight className="h-4 w-4" />
@@ -494,7 +495,7 @@ function DecisionCard({
 }) {
   return (
     <article className="rounded-2xl border border-[#E8E0D6] bg-white p-6">
-      <span className="text-xs font-bold tracking-[0.15em] text-[#9B8E7E]">
+      <span className="text-xs font-bold tracking-[0.15em] text-[#6F6455]">
         {number}
       </span>
       <h3 className="mt-2 font-[family-name:var(--font-heading)] text-xl font-bold text-[#2D2A26]">

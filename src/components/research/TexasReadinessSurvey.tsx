@@ -94,7 +94,7 @@ export function TexasReadinessSurvey() {
   if (submitted) {
     return (
       <div role="status" className="rounded-3xl border border-[#BFD0C0] bg-[#F3F7F3] p-7">
-        <CheckCircle2 className="h-7 w-7 text-[#5B7A5E]" aria-hidden="true" />
+        <CheckCircle2 className="h-7 w-7 text-[#446348]" aria-hidden="true" />
         <h3 className="mt-3 font-[family-name:var(--font-heading)] text-xl font-bold text-[#2D2A26]">
           Your response was counted.
         </h3>
@@ -112,10 +112,10 @@ export function TexasReadinessSurvey() {
       className="scroll-mt-2 rounded-2xl border border-[#D8CDBF] bg-white p-4 shadow-sm sm:rounded-3xl sm:p-7"
     >
       <div className="hidden border-b border-[#E8E0D6] pb-5 sm:block">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5B7A5E]">
+        <p className="text-xs font-semibold text-[#446348]">
           Help improve the report
         </p>
-        <h2 className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2D2A26]">
+        <h2 className="mt-2 font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] text-[#2D2A26]">
           Share five account-unlinked answers
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-[#5B4F3E]">
@@ -130,7 +130,7 @@ export function TexasReadinessSurvey() {
           <legend
             ref={questionLegendRef}
             tabIndex={-1}
-            className="font-[family-name:var(--font-heading)] text-lg font-bold leading-snug text-[#2D2A26] outline-none sm:text-2xl"
+            className="font-[family-name:var(--font-heading)] text-lg tracking-[-0.015em] leading-snug text-[#2D2A26] outline-none sm:text-2xl"
           >
             {currentQuestion.legend}
           </legend>
@@ -178,7 +178,7 @@ export function TexasReadinessSurvey() {
         />
       </div>
 
-      <p className="mt-5 hidden text-center text-xs leading-relaxed text-[#7F7467] sm:block">
+      <p className="mt-5 hidden text-center text-xs leading-relaxed text-[#6F6455] sm:block">
         We do not attach your WillBuddy account ID, name, or email to these
         answers. No precise location, asset value, or document content is
         requested.

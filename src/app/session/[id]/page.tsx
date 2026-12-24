@@ -47,58 +47,36 @@ function SessionLayout() {
   if (!inputMethod) {
     return (
       <main className="flex min-h-[100dvh] items-center justify-center bg-[#FAF8F5] px-5 py-10">
-        <section className="w-full max-w-3xl rounded-[2rem] border border-[#D8CDBF] bg-[#FDFCFA] p-6 shadow-sm sm:p-10">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#5B7A5E]">
-            Your plan, your pace
-          </p>
-          <h1 className="mt-3 font-[family-name:var(--font-heading)] text-3xl font-bold leading-tight text-[#2D2A26] sm:text-4xl">
-            How would you like to work through your plan?
+        <section className="w-full max-w-xl">
+          <h1 className="font-display text-3xl leading-tight tracking-[-0.015em] text-[#2D2A26] sm:text-[2.75rem]">
+            Your plan is ready to start
           </h1>
-          <p className="mt-4 max-w-2xl leading-relaxed text-[#5B4F3E]">
-            Both paths save the same decisions and lead to the same review and
-            document flow. You can switch methods later without starting over.
-          </p>
-          <p className="mt-3 text-sm font-semibold text-[#5B7A5E]">
-            About 15 minutes total. Most sections take 4 minutes or less.
+          <p className="mt-5 text-lg leading-relaxed text-[#5B4F3E]">
+            You&apos;ll type one answer at a time. Plan on
+            about 15 minutes total; most sections take 4 minutes or less. Every
+            answer saves as you go, so you can stop and come back.
           </p>
 
           {operationError && (
             <p
               role="alert"
-              className="mt-5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700"
+              className="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700"
             >
               {operationError}
             </p>
           )}
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            <button
-              type="button"
-              disabled
-              className="min-h-44 cursor-not-allowed rounded-3xl border-2 border-[#D8CDBF] bg-[#F4F7F3] p-6 text-left opacity-70"
-            >
-              <span className="block font-[family-name:var(--font-heading)] text-xl font-bold text-[#2D2A26]">
-                Talk it through
-              </span>
-              <span className="mt-3 block text-sm leading-relaxed text-[#5B4F3E]">
-                  Voice is temporarily unavailable. Choose step-by-step planning
-                  to continue with your answers.
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={() => chooseInputMethod('guided')}
-              className="min-h-44 rounded-3xl border-2 border-[#D8CDBF] bg-white p-6 text-left transition hover:-translate-y-0.5 hover:border-[#5B7A5E] hover:shadow-md"
-            >
-              <span className="block font-[family-name:var(--font-heading)] text-xl font-bold text-[#2D2A26]">
-                Answer step by step
-              </span>
-              <span className="mt-3 block text-sm leading-relaxed text-[#5B4F3E]">
-                Type one answer at a time, pause whenever you need, and review
-                every choice.
-              </span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => chooseInputMethod('guided')}
+            className="mt-8 min-h-13 w-full rounded-lg bg-pine px-7 font-semibold text-white transition-colors hover:bg-[#35513F] sm:w-auto"
+          >
+            Answer step by step
+          </button>
+          <p className="mt-6 text-[15px] leading-relaxed text-[#6F6455]">
+            Voice planning is paused for now. The step-by-step questions cover
+            the same decisions and lead to the same drafts.
+          </p>
         </section>
       </main>
     );
@@ -107,8 +85,8 @@ function SessionLayout() {
   if (inputMethod === 'voice') {
     return (
       <main className="flex min-h-[100dvh] items-center justify-center bg-[#FAF8F5] px-5 py-10">
-        <section className="w-full max-w-2xl rounded-3xl border border-[#D8CDBF] bg-[#FDFCFA] p-6 sm:p-10">
-          <h1 className="font-[family-name:var(--font-heading)] text-3xl text-[#2D2A26]">
+        <section className="w-full max-w-xl">
+          <h1 className="font-display text-3xl leading-tight tracking-[-0.015em] text-[#2D2A26] sm:text-[2.75rem]">
             Voice is temporarily unavailable
           </h1>
           <p className="mt-4 leading-relaxed text-[#5B4F3E]">{VOICE_UNAVAILABLE_MESSAGE}</p>
@@ -117,7 +95,7 @@ function SessionLayout() {
           <button
             type="button"
             onClick={() => chooseInputMethod('guided')}
-            className="mt-6 min-h-12 rounded-full bg-[#5B7A5E] px-6 font-semibold text-white"
+            className="mt-8 min-h-13 w-full rounded-lg bg-pine px-7 font-semibold text-white transition-colors hover:bg-[#35513F] sm:w-auto"
           >
             Continue step by step
           </button>
@@ -181,13 +159,13 @@ function SessionLayout() {
           ) : (
             <>
               <div className="hidden md:flex items-center justify-between border-b border-[#E8E0D6] px-8 py-4">
-                <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2D2A26]">
+                <h2 className="font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] text-[#2D2A26]">
                   {SECTION_LABELS[currentSection]}
                 </h2>
                 <button
                   type="button"
                   onClick={() => chooseInputMethod('guided')}
-                  className="min-h-11 rounded-full px-4 text-sm font-semibold text-[#5B7A5E] hover:bg-[#F0EBE4]"
+                  className="min-h-11 rounded-full px-4 text-sm font-semibold text-[#446348] hover:bg-[#F0EBE4]"
                 >
                   Answer step by step
                 </button>

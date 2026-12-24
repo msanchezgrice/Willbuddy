@@ -15,14 +15,13 @@ test("session keeps step-by-step planning available during the voice pause", asy
     read("src/components/session/GuidedPlanFlow.tsx"),
   ]);
 
-  assert.match(page, /Talk it through/);
+  assert.match(page, /Voice planning is paused/);
   assert.match(page, /Answer step by step/);
-  assert.match(page, /same decisions/);
+  assert.match(page, /the same decisions/);
   assert.match(provider, /saveGuidedDecision/);
   assert.match(provider, /guided_plan_answer_saved/);
   assert.match(guided, /QuizProgress/);
-  assert.match(guided, /Voice temporarily unavailable/);
-  assert.match(guided, /same private plan as the voice conversation/i);
+  assert.match(guided, /saves to your private plan/i);
 });
 
 test("guided mode covers every document decision key", async () => {
@@ -138,10 +137,17 @@ test("guided fields have programmatic labels and grouped radio choices", async (
   assert.match(guided, /id=\{fieldId\}/);
 });
 
-test("homepage presents voice and step-by-step planning as equal input options", async () => {
-  const homepage = await read("src/app/(marketing)/page.tsx");
+test("homepage does not sell voice planning while the voice route is closed", async () => {
+  const [homepage, site, og, token] = await Promise.all([
+    read("src/app/(marketing)/page.tsx"),
+    read("src/lib/site.ts"),
+    read("src/app/opengraph-image.tsx"),
+    read("src/app/api/gemini/token/route.ts"),
+  ]);
 
-  assert.match(homepage, /Talk it through or answer step by step/);
-  assert.match(homepage, /conversation or step-by-step answers/);
-  assert.doesNotMatch(homepage, /using your voice, not forms/);
+  assert.match(token, /status: 503/);
+  assert.match(homepage, /Voice planning is paused/);
+  for (const source of [homepage, site, og]) {
+    assert.doesNotMatch(source, /voice-first|by voice|talk it through/i);
+  }
 });

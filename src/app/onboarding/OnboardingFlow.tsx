@@ -1,9 +1,16 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import Link from "next/link";
 import { SignUp } from "@clerk/nextjs";
 import { ArrowLeft, Check } from "lucide-react";
+import { AuthFormStatus } from "@/components/auth/AuthFormStatus";
 import { captureAnalyticsEvent } from "@/lib/analytics/client";
 import {
   CANONICAL_ORDER,
@@ -26,7 +33,7 @@ const QUESTIONS: Question[] = [
   {
     id: "planning_for",
     title: "Who are you planning for?",
-    subtitle: "WillBuddy adapts the conversation to your situation.",
+    subtitle: "Your answers decide which questions you see next.",
     options: [
       {
         value: "couple",
@@ -67,7 +74,7 @@ const QUESTIONS: Question[] = [
     id: "texas",
     title: "Do you live in Texas?",
     subtitle:
-      "WillBuddy generates Texas-compliant documents. We're Texas-only for now.",
+      "WillBuddy's questions and drafts are written for Texas residents only.",
     options: [
       { value: "yes", label: "Yes, I'm in Texas" },
       { value: "no", label: "Not in Texas" },
@@ -76,7 +83,7 @@ const QUESTIONS: Question[] = [
   {
     id: "priority",
     title: "What's most on your mind?",
-    subtitle: "We'll start the conversation where it matters most to you.",
+    subtitle: "You'll answer a few family basics, then start here.",
     options: [
       { value: "guardianship", label: "Naming guardians for my kids" },
       { value: "assets", label: "Deciding who gets what" },
@@ -86,8 +93,24 @@ const QUESTIONS: Question[] = [
   },
 ];
 
+const RECAP_LABELS: Record<string, string> = {
+  planning_for: "Planning for",
+  children: "Children",
+  texas: "Texas resident",
+  priority: "Start with",
+};
+
 const STORAGE_KEY = "willbuddy_onboarding";
 const GOALS_STORAGE_KEY = "willbuddy_goals";
+const PROGRESS_STORAGE_KEY = "willbuddy_onboarding_progress";
+
+type SavedProgress = {
+  step: number;
+  answers: Record<string, string>;
+  planModules: Section[] | null;
+  planPreset: string | null;
+  continuingOutsideTexas: boolean;
+};
 
 const OPTION_LABELS: Record<string, string> = Object.fromEntries(
   QUESTIONS.flatMap((q) => q.options.map((o) => [`${q.id}:${o.value}`, o.label]))
@@ -102,27 +125,70 @@ const MODULE_BLURBS: Record<Section, string> = {
   executor: "Who settles your affairs + financial power of attorney",
 };
 
+function readSavedProgress(planningFor?: string): SavedProgress | null {
+  try {
+    const raw = window.sessionStorage.getItem(PROGRESS_STORAGE_KEY);
+    const saved = raw ? (JSON.parse(raw) as SavedProgress) : null;
+    if (!saved || !(saved.step > 0 && saved.step <= QUESTIONS.length + 1)) {
+      return null;
+    }
+    // A different choice on the homepage means a fresh start.
+    if (planningFor && saved.answers.planning_for !== planningFor) return null;
+    return saved;
+  } catch {
+    return null; // Unreadable or blocked storage: start from the beginning.
+  }
+}
+
+const subscribeNever = () => () => {};
+
 export function OnboardingFlow({
   initialPlanningFor,
 }: {
   initialPlanningFor?: string;
 }) {
-  const startedTrackedRef = useRef(false);
   // If the visitor picked "who are you planning for?" on the landing hero,
   // seed that answer and skip straight to the next question (commitment effect).
-  const seededPlanningFor =
+  const planningFor =
     initialPlanningFor === "couple" || initialPlanningFor === "individual"
       ? initialPlanningFor
       : undefined;
+  // sessionStorage is unavailable during SSR, so remount once after hydration.
+  const hydrated = useSyncExternalStore(subscribeNever, () => true, () => false);
 
-  const [step, setStep] = useState(seededPlanningFor ? 1 : 0);
+  return (
+    <OnboardingSteps
+      key={hydrated ? "browser" : "server"}
+      hydrated={hydrated}
+      seededPlanningFor={planningFor}
+      saved={hydrated ? readSavedProgress(planningFor) : null}
+    />
+  );
+}
+
+function OnboardingSteps({
+  hydrated,
+  seededPlanningFor,
+  saved,
+}: {
+  hydrated: boolean;
+  seededPlanningFor?: string;
+  saved: SavedProgress | null;
+}) {
+  const startedTrackedRef = useRef(false);
+  const [step, setStep] = useState(saved?.step ?? (seededPlanningFor ? 1 : 0));
   const [answers, setAnswers] = useState<Record<string, string>>(
-    seededPlanningFor ? { planning_for: seededPlanningFor } : {}
+    saved?.answers ??
+      (seededPlanningFor ? { planning_for: seededPlanningFor } : {})
   );
 
   // "What do you want to cover" selection (Phase 2). Null preset means custom.
-  const [planModules, setPlanModules] = useState<Section[] | null>(null);
-  const [planPreset, setPlanPreset] = useState<string | null>(null);
+  const [planModules, setPlanModules] = useState<Section[] | null>(
+    saved?.planModules ?? null
+  );
+  const [planPreset, setPlanPreset] = useState<string | null>(
+    saved?.planPreset ?? null
+  );
 
   // Steps: [questions...] -> plan picker -> account.
   const PLAN_STEP = QUESTIONS.length;
@@ -130,9 +196,16 @@ export function OnboardingFlow({
   const totalSteps = QUESTIONS.length + 2;
   const isPlanStep = step === PLAN_STEP;
   const isAccountStep = step === ACCOUNT_STEP;
-  const progress = Math.round((step / totalSteps) * 100);
+  const progress = Math.round(((step + 1) / totalSteps) * 100);
 
   const notInTexas = answers.texas === "no";
+  // Outside Texas we stop before sign-up and point to material that still helps.
+  const [continuingOutsideTexas, setContinuingOutsideTexas] = useState(
+    saved?.continuingOutsideTexas ?? false
+  );
+  const texasStep = QUESTIONS.findIndex((question) => question.id === "texas");
+  const isOutsideTexasStep =
+    notInTexas && !continuingOutsideTexas && step === texasStep + 1;
   const onboardingAnswers = answers as OnboardingQuizAnswers;
   const guardianshipAvailable = minorChildGuardianshipIsAvailable(
     onboardingAnswers.children
@@ -143,12 +216,12 @@ export function OnboardingFlow({
   const selectedModules = planModules ?? inferredModules;
 
   useEffect(() => {
-    if (startedTrackedRef.current) return;
+    if (!hydrated || startedTrackedRef.current) return;
     startedTrackedRef.current = true;
     captureAnalyticsEvent("onboarding_started", {
       onboarding_version: "2026-07-16",
     });
-  }, []);
+  }, [hydrated]);
 
   const persistAnswers = useMemo(
     () => (final: Record<string, string>) => {
@@ -163,6 +236,26 @@ export function OnboardingFlow({
     },
     []
   );
+
+  // Keep an in-progress setup through a reload (same tab only).
+  useEffect(() => {
+    if (!hydrated) return;
+    try {
+      const progressToSave: SavedProgress = {
+        step,
+        answers,
+        planModules,
+        planPreset,
+        continuingOutsideTexas,
+      };
+      window.sessionStorage.setItem(
+        PROGRESS_STORAGE_KEY,
+        JSON.stringify(progressToSave)
+      );
+    } catch {
+      // non-fatal
+    }
+  }, [answers, continuingOutsideTexas, hydrated, planModules, planPreset, step]);
 
   function persistGoals(preset: string | null, modules: Section[]) {
     try {
@@ -186,6 +279,7 @@ export function OnboardingFlow({
       setPlanPreset(null);
     }
     setAnswers(next);
+    if (question.id === "texas") setContinuingOutsideTexas(false);
     captureAnalyticsEvent("onboarding_step_completed", {
       step: step + 1,
       question: question.id,
@@ -230,103 +324,142 @@ export function OnboardingFlow({
     if (step > 0) setStep(step - 1);
   }
 
+  // Each step replaces the last in place, so move focus (and the reader's
+  // scroll position) to the new heading. Skipped on first paint.
+  const stepRegionRef = useRef<HTMLDivElement>(null);
+  const viewKey = `${step}-${isOutsideTexasStep}`;
+  const lastViewRef = useRef(viewKey);
+  useEffect(() => {
+    if (lastViewRef.current === viewKey) return;
+    lastViewRef.current = viewKey;
+    window.scrollTo({ top: 0 });
+    stepRegionRef.current?.focus({ preventScroll: true });
+  }, [viewKey]);
+
   return (
     <main className="flex min-h-[100dvh] flex-col bg-[#FAF8F5]">
-      {/* Top bar */}
-      <header className="flex items-center justify-between px-6 py-5">
-        <Link
-          href="/"
-          className="font-[family-name:var(--font-heading)] text-lg font-bold text-[#2D2A26]"
-        >
-          WillBuddy
-        </Link>
-        {!isAccountStep && (
-          <span className="text-xs font-medium text-[#9B8E7E]">
-            Step {step + 1} of {totalSteps}
-          </span>
-        )}
+      <header className="border-b border-[#E8E0D6]">
+        <div className="mx-auto flex h-16 max-w-2xl items-center justify-between gap-4 px-5 sm:px-8">
+          <Link
+            href="/"
+            className="inline-flex min-h-11 items-center font-display text-xl font-bold text-[#2D2A26]"
+          >
+            WillBuddy
+          </Link>
+          <Link
+            href="/sign-in"
+            className="inline-flex min-h-11 items-center text-[15px] font-semibold text-moss underline decoration-[#A8B9AA] underline-offset-4 hover:decoration-moss"
+          >
+            I have an account
+          </Link>
+        </div>
       </header>
 
-      {/* Progress bar */}
-      <div className="px-6">
-        <div className="mx-auto h-1 w-full max-w-xl overflow-hidden rounded-full bg-[#E8E0D6]">
+      <div className="mx-auto w-full max-w-2xl px-5 pb-16 pt-8 sm:px-8 md:pt-12">
+        <p className="text-sm font-medium text-[#6F6455]" aria-live="polite">
+          Step {step + 1} of {totalSteps}
+        </p>
+        <div
+          className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#E8E0D6]"
+          role="progressbar"
+          aria-label="Setup progress"
+          aria-valuemin={1}
+          aria-valuemax={totalSteps}
+          aria-valuenow={step + 1}
+        >
           <div
-            className="h-full rounded-full bg-[#5B7A5E] transition-all duration-300"
-            style={{ width: `${Math.max(progress, 6)}%` }}
+            className="h-full rounded-full bg-moss transition-[width] duration-300 motion-reduce:transition-none"
+            style={{ width: `${progress}%` }}
           />
         </div>
-      </div>
 
-      <div className="flex flex-1 items-start justify-center px-6 pb-10 pt-10 md:pt-16">
-        <div className="w-full max-w-xl">
+        <div ref={stepRegionRef} tabIndex={-1} className="mt-8 outline-none md:mt-10">
           {isAccountStep ? (
-            <div className="text-center">
-              <h1 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2D2A26] md:text-3xl">
+            <div>
+              <h1 className="font-display text-[1.75rem] leading-tight tracking-[-0.015em] text-[#2D2A26] md:text-4xl">
                 Create your free account
               </h1>
-              <p className="mx-auto mt-3 max-w-md text-[#5B4F3E]">
-                Your answers are saved. Create an account to start your
-                conversation — it&apos;s free to begin, and you only pay when
-                you&apos;re ready for documents.
-              </p>
-              <p className="mx-auto mt-2 mb-6 text-sm font-medium text-[#5B7A5E]">
-                About 2 minutes to your first draft.
+              <p className="mt-4 max-w-xl leading-relaxed text-[#5B4F3E]">
+                An account keeps your plan private and lets you come back to it.
+                You only pay, $49 once, if you want to download the drafts.
               </p>
 
-              {/* Recap of saved answers — reassures the visitor nothing is lost. */}
-              {Object.keys(answers).length > 0 && (
-                <div className="mx-auto mb-8 flex max-w-md flex-wrap justify-center gap-2">
-                  {QUESTIONS.map((q) => {
-                    const val = answers[q.id];
-                    if (!val) return null;
-                    const label = OPTION_LABELS[`${q.id}:${val}`] ?? val;
-                    return (
-                      <span
-                        key={q.id}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[#E8E0D6] bg-white px-3 py-1.5 text-xs font-medium text-[#5B4F3E]"
+              <dl className="mt-8 border-t border-[#DDD4C7] text-[15px]">
+                {QUESTIONS.map((q, index) => {
+                  const val = answers[q.id];
+                  if (!val) return null;
+                  return (
+                    <div
+                      key={q.id}
+                      className="flex items-center justify-between gap-4 border-b border-[#DDD4C7] py-2"
+                    >
+                      <div className="min-w-0 sm:flex sm:gap-4">
+                        <dt className="text-[#6F6455] sm:w-36 sm:shrink-0">
+                          {RECAP_LABELS[q.id]}
+                        </dt>
+                        <dd className="font-medium text-[#2D2A26]">
+                          {OPTION_LABELS[`${q.id}:${val}`] ?? val}
+                        </dd>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setStep(index)}
+                        aria-label={`Change: ${RECAP_LABELS[q.id]}`}
+                        className="min-h-11 shrink-0 px-2 font-semibold text-moss underline decoration-[#A8B9AA] underline-offset-4 hover:decoration-moss"
                       >
-                        <Check className="h-3 w-3 text-[#5B7A5E]" strokeWidth={3} />
-                        {label}
-                      </span>
-                    );
-                  })}
+                        Change
+                      </button>
+                    </div>
+                  );
+                })}
+                <div className="flex items-center justify-between gap-4 border-b border-[#DDD4C7] py-2">
+                  <div className="min-w-0 sm:flex sm:gap-4">
+                    <dt className="text-[#6F6455] sm:w-36 sm:shrink-0">Sections</dt>
+                    <dd className="font-medium text-[#2D2A26]">
+                      {buildSectionPlan(onboardingAnswers, selectedModules)
+                        .map((s) => SECTION_LABELS[s])
+                        .join(", ")}
+                    </dd>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setStep(PLAN_STEP)}
+                    aria-label="Change: Sections"
+                    className="min-h-11 shrink-0 px-2 font-semibold text-moss underline decoration-[#A8B9AA] underline-offset-4 hover:decoration-moss"
+                  >
+                    Change
+                  </button>
                 </div>
-              )}
-              {/* Coverage recap — reflects the tailored plan they'll go through. */}
-              <p className="mx-auto mb-6 max-w-md text-xs text-[#9B8E7E]">
-                Your session will cover:{" "}
-                <span className="font-medium text-[#5B4F3E]">
-                  {buildSectionPlan(onboardingAnswers, selectedModules)
-                    .map((s) => SECTION_LABELS[s])
-                    .join(" → ")}
-                </span>
-              </p>
+              </dl>
+
               {notInTexas && (
-                <p className="mx-auto mb-6 max-w-md rounded-xl border border-[#E8E0D6] bg-[#F0EBE4]/60 px-4 py-3 text-sm text-[#5B4F3E]">
-                  Heads up: WillBuddy currently generates{" "}
-                  <strong>Texas-compliant</strong> documents only. You&apos;re
-                  welcome to explore, and we&apos;ll let you know when we expand
-                  to other states.
+                <p className="mt-6 rounded-xl bg-[#F0EBE4] px-4 py-3 text-[15px] leading-relaxed text-[#5B4F3E]">
+                  You told us you don&apos;t live in Texas. The drafts are
+                  written for Texas residents, so please don&apos;t buy them for
+                  use in another state.
                 </p>
               )}
-              <div className="flex justify-center">
+
+              <div className="mt-8 flex justify-center">
+                <AuthFormStatus
+                  formName="sign-up form"
+                  note="Your answers are kept in this tab, so you can reload and try again."
+                />
                 <SignUp
                   forceRedirectUrl="/session"
                   signInUrl="/sign-in"
                   appearance={{
-                    elements: { rootBox: "mx-auto", card: "shadow-lg" },
+                    elements: { rootBox: "mx-auto", card: "shadow-none" },
                   }}
                 />
               </div>
-              <button
-                type="button"
-                onClick={goBack}
-                className="mx-auto mt-6 flex items-center gap-1.5 text-sm font-medium text-[#9B8E7E] hover:text-[#2D2A26]"
-              >
-                <ArrowLeft className="h-4 w-4" />
-                Back
-              </button>
+              <BackButton onClick={goBack} />
             </div>
+          ) : isOutsideTexasStep ? (
+            <OutsideTexasStep
+              onContinue={() => setContinuingOutsideTexas(true)}
+              onBack={goBack}
+            />
           ) : isPlanStep ? (
             <PlanStep
               selected={selectedModules}
@@ -368,6 +501,70 @@ function questionForAnswers(
   };
 }
 
+function BackButton({ onClick }: { onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="-ml-2 mt-6 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-[15px] font-semibold text-[#5B4F3E] hover:text-[#2D2A26]"
+    >
+      <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+      Back
+    </button>
+  );
+}
+
+function OutsideTexasStep({
+  onContinue,
+  onBack,
+}: {
+  onContinue: () => void;
+  onBack: () => void;
+}) {
+  const links = [
+    ["Talking to your partner about estate planning", "/blog/talk-to-partner-about-estate-planning"],
+    ["The big decisions for new parents", "/blog/big-decisions-new-parents"],
+    ["Starting the conversation with aging parents", "/blog/talk-to-aging-parents"],
+  ] as const;
+
+  return (
+    <div>
+      <h1 className="font-display text-[1.75rem] leading-tight tracking-[-0.015em] text-[#2D2A26] md:text-4xl">
+        Our drafts only work for Texas
+      </h1>
+      <p className="mt-4 max-w-xl text-lg leading-relaxed text-[#5B4F3E]">
+        Estate law differs by state, so we don&apos;t recommend using WillBuddy
+        documents where you live. These articles are a useful start in any state:
+      </p>
+      <ul className="mt-6 border-t border-[#DDD4C7]">
+        {links.map(([label, href]) => (
+          <li key={href} className="border-b border-[#DDD4C7]">
+            <Link
+              href={href}
+              className="flex min-h-14 items-center py-3 font-semibold text-moss underline-offset-4 hover:underline"
+            >
+              {label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-6 leading-relaxed text-[#5B4F3E]">
+        Moving to Texas, or planning for someone there?
+      </p>
+      <button
+        type="button"
+        onClick={onContinue}
+        className="mt-3 min-h-13 rounded-lg border-[1.5px] border-pine bg-white px-6 font-semibold text-pine transition-colors hover:bg-[#F0EBE4]"
+      >
+        Continue with a Texas plan
+      </button>
+      <div>
+        <BackButton onClick={onBack} />
+      </div>
+    </div>
+  );
+}
+
 function QuestionStep({
   question,
   selected,
@@ -381,11 +578,11 @@ function QuestionStep({
 }) {
   return (
     <div>
-      <h1 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2D2A26] md:text-3xl">
+      <h1 className="font-display text-[1.75rem] leading-tight tracking-[-0.015em] text-[#2D2A26] md:text-4xl">
         {question.title}
       </h1>
       {question.subtitle && (
-        <p className="mt-3 text-[#5B4F3E]">{question.subtitle}</p>
+        <p className="mt-3 text-lg leading-relaxed text-[#5B4F3E]">{question.subtitle}</p>
       )}
 
       <div className="mt-8 space-y-3">
@@ -396,10 +593,10 @@ function QuestionStep({
               key={opt.value}
               type="button"
               onClick={() => onSelect(opt.value)}
-              className={`flex w-full items-center justify-between gap-4 rounded-2xl border bg-white px-5 py-4 text-left transition-all hover:-translate-y-0.5 hover:shadow-md ${
+              className={`flex w-full items-center justify-between gap-4 min-h-16 rounded-xl border-[1.5px] bg-white px-5 py-4 text-left transition-colors hover:border-moss ${
                 isSelected
-                  ? "border-[#5B7A5E] ring-2 ring-[#5B7A5E]/20"
-                  : "border-[#E8E0D6]"
+                  ? "border-moss ring-2 ring-moss/20"
+                  : "border-[#CFC4B4]"
               }`}
             >
               <span>
@@ -407,7 +604,7 @@ function QuestionStep({
                   {opt.label}
                 </span>
                 {opt.description && (
-                  <span className="mt-0.5 block text-sm text-[#9B8E7E]">
+                  <span className="mt-0.5 block text-sm text-[#6F6455]">
                     {opt.description}
                   </span>
                 )}
@@ -415,8 +612,8 @@ function QuestionStep({
               <span
                 className={`flex size-6 shrink-0 items-center justify-center rounded-full border ${
                   isSelected
-                    ? "border-[#5B7A5E] bg-[#5B7A5E] text-white"
-                    : "border-[#E8E0D6] text-transparent"
+                    ? "border-moss bg-moss text-white"
+                    : "border-[#A99D8B] text-transparent"
                 }`}
               >
                 <Check className="h-3.5 w-3.5" strokeWidth={3} />
@@ -426,16 +623,7 @@ function QuestionStep({
         })}
       </div>
 
-      {onBack && (
-        <button
-          type="button"
-          onClick={onBack}
-          className="mt-8 flex items-center gap-1.5 text-sm font-medium text-[#9B8E7E] hover:text-[#2D2A26]"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back
-        </button>
-      )}
+      {onBack && <BackButton onClick={onBack} />}
     </div>
   );
 }
@@ -469,10 +657,10 @@ function PlanStep({
 
   return (
     <div>
-      <h1 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2D2A26] md:text-3xl">
+      <h1 className="font-display text-[1.75rem] leading-tight tracking-[-0.015em] text-[#2D2A26] md:text-4xl">
         What do you want to cover?
       </h1>
-      <p className="mt-3 text-[#5B4F3E]">
+      <p className="mt-3 text-lg leading-relaxed text-[#5B4F3E]">
         We&apos;ve pre-selected what most people in your situation need. Pick a
         starting point or fine-tune it — you can always add more later.
       </p>
@@ -486,16 +674,16 @@ function PlanStep({
               key={preset.id}
               type="button"
               onClick={() => onSelectPreset(preset.id, preset.modules)}
-              className={`rounded-2xl border bg-white px-4 py-3 text-left transition-all hover:-translate-y-0.5 hover:shadow-md ${
+              className={`rounded-xl border-[1.5px] bg-white px-4 py-3 text-left transition-colors hover:border-moss ${
                 isActive
-                  ? "border-[#5B7A5E] ring-2 ring-[#5B7A5E]/20"
-                  : "border-[#E8E0D6]"
+                  ? "border-moss ring-2 ring-moss/20"
+                  : "border-[#CFC4B4]"
               }`}
             >
               <span className="block text-sm font-semibold text-[#2D2A26]">
                 {preset.label}
               </span>
-              <span className="mt-0.5 block text-xs text-[#9B8E7E]">
+              <span className="mt-0.5 block text-sm text-[#6F6455]">
                 {preset.description}
               </span>
             </button>
@@ -504,8 +692,8 @@ function PlanStep({
       </div>
 
       {/* Fine-tune checklist */}
-      <p className="mt-7 text-xs font-semibold uppercase tracking-wider text-[#9B8E7E]">
-        Fine-tune your plan
+      <p className="mt-8 font-semibold text-[#2D2A26]">
+        Or choose sections yourself
       </p>
       <div className="mt-3 space-y-2">
         {visibleSections.map((section) => {
@@ -518,27 +706,27 @@ function PlanStep({
               onClick={() => onToggleModule(section)}
               disabled={isRequired}
               className={`flex w-full items-center justify-between gap-3 rounded-xl border bg-white px-4 py-3 text-left transition-all ${
-                isSelected ? "border-[#5B7A5E]" : "border-[#E8E0D6]"
+                isSelected ? "border-moss" : "border-[#CFC4B4]"
               } ${isRequired ? "opacity-90" : "hover:border-[#5B7A5E]/50"}`}
             >
               <span>
                 <span className="block text-sm font-semibold text-[#2D2A26]">
                   {SECTION_LABELS[section]}
                   {isRequired && (
-                    <span className="ml-2 text-xs font-normal text-[#9B8E7E]">
+                    <span className="ml-2 text-xs font-normal text-[#6F6455]">
                       (always included)
                     </span>
                   )}
                 </span>
-                <span className="mt-0.5 block text-xs text-[#9B8E7E]">
+                <span className="mt-0.5 block text-sm text-[#6F6455]">
                   {MODULE_BLURBS[section]}
                 </span>
               </span>
               <span
                 className={`flex size-6 shrink-0 items-center justify-center rounded-md border ${
                   isSelected
-                    ? "border-[#5B7A5E] bg-[#5B7A5E] text-white"
-                    : "border-[#E8E0D6] text-transparent"
+                    ? "border-moss bg-moss text-white"
+                    : "border-[#A99D8B] text-transparent"
                 }`}
               >
                 <Check className="h-3.5 w-3.5" strokeWidth={3} />
@@ -551,19 +739,12 @@ function PlanStep({
       <button
         type="button"
         onClick={onContinue}
-        className="mt-8 w-full rounded-full bg-[#5B7A5E] px-8 py-3.5 font-semibold text-white shadow-lg shadow-[#5B7A5E]/25 transition-all hover:-translate-y-0.5 hover:bg-[#4A6A4D]"
+        className="mt-8 min-h-13 w-full rounded-lg bg-pine px-8 font-semibold text-white transition-colors hover:bg-[#35513F]"
       >
         Continue
       </button>
 
-      <button
-        type="button"
-        onClick={onBack}
-        className="mx-auto mt-6 flex items-center gap-1.5 text-sm font-medium text-[#9B8E7E] hover:text-[#2D2A26]"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        Back
-      </button>
+      <BackButton onClick={onBack} />
     </div>
   );
 }

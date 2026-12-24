@@ -57,7 +57,7 @@ export function DocumentDownloadButton({
         type="button"
         onClick={handleDownload}
         disabled={downloading}
-        className="text-sm font-medium text-[#5B7A5E] underline-offset-2 hover:underline disabled:opacity-60"
+        className="text-sm font-medium text-[#446348] underline-offset-2 hover:underline disabled:opacity-60"
       >
         {downloading ? "Preparing…" : label}
       </button>
@@ -69,7 +69,7 @@ export function DocumentDownloadButton({
       type="button"
       onClick={handleDownload}
       disabled={downloading}
-      className="inline-flex items-center gap-1.5 rounded-full border border-[#E8E0D6] px-3 py-1.5 text-xs font-semibold text-[#5B7A5E] transition-colors hover:border-[#5B7A5E]/40 hover:bg-[#5B7A5E]/5 disabled:opacity-60"
+      className="inline-flex items-center min-h-11 gap-1.5 rounded-lg border border-[#A8B9AA] px-4 text-sm font-semibold text-[#446348] transition-colors hover:border-[#5B7A5E]/40 hover:bg-[#5B7A5E]/5 disabled:opacity-60"
     >
       <DownloadIcon />
       {downloading ? "Preparing…" : "Download PDF"}

@@ -37,6 +37,7 @@ export const metadata: Metadata = {
       "A source-backed visualizer for selected Texas inheritance branches when someone dies without a valid will.",
     url: canonicalPath,
     type: "website",
+    images: ["/opengraph-image"],
   },
 };
 
@@ -84,18 +85,18 @@ export default function TexasIntestacyCalculatorPage() {
         }}
       />
 
-      <section className="border-b border-[#E8E0D6] bg-[#F0EBE4]/55 px-4 py-3 md:px-6 md:py-20">
-        <div className="mx-auto max-w-5xl">
-          <nav aria-label="Breadcrumb" className="mb-7 hidden text-sm text-[#7F7467] md:block">
+      <section className="border-b border-[#E8E0D6] bg-[#F0EBE4]/55 px-5 py-3 md:px-8 md:py-20">
+        <div className="mx-auto max-w-6xl">
+          <nav aria-label="Breadcrumb" className="mb-7 hidden text-sm text-[#6F6455] md:block">
             <Link href="/tools" className="inline-flex items-center gap-1.5 hover:text-[#2D2A26]">
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Estate-planning tools
             </Link>
           </nav>
-          <p className="hidden font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#7F7467] md:block">
+          <p className="hidden text-sm font-medium text-[#6F6455] md:block">
             Texas Estates Code Chapter 201
           </p>
-          <h1 className="mt-1 max-w-4xl font-[family-name:var(--font-heading)] text-2xl font-bold leading-tight text-[#2D2A26] md:mt-4 md:text-6xl">
+          <h1 className="mt-1 max-w-4xl font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] leading-tight text-[#2D2A26] md:mt-4 md:text-5xl">
             Who could inherit your home and savings in Texas if you die without a will?
           </h1>
           <p className="mt-2 text-sm font-semibold text-[#304733] md:mt-4 md:text-base">
@@ -114,7 +115,7 @@ export default function TexasIntestacyCalculatorPage() {
         </div>
       </section>
 
-      <section id="calculator" className="px-3 py-3 sm:px-6 md:py-16" aria-label="Texas intestacy calculator">
+      <section id="calculator" className="px-3 py-3 sm:px-8 md:py-16" aria-label="Texas intestacy calculator">
         <div className="mx-auto max-w-6xl">
           <TexasIntestacyCalculator />
           <p className="mt-2 text-center text-xs text-[#6F655A] md:hidden">
@@ -123,11 +124,11 @@ export default function TexasIntestacyCalculatorPage() {
         </div>
       </section>
 
-      <article className="px-6 pb-20">
+      <article className="px-5 pb-20 pt-12 sm:px-8 md:pt-0">
         <div className="mx-auto max-w-4xl space-y-14">
           <section aria-labelledby="read-map-heading">
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#5B7A5E]">How to read the map</p>
-            <h2 id="read-map-heading" className="mt-3 font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2D2A26]">
+            <p className="text-sm font-semibold text-[#446348]">How to read the map</p>
+            <h2 id="read-map-heading" className="mt-3 font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] text-[#2D2A26]">
               Start with ownership, then apply the family branch
             </h2>
             <div className="mt-6 grid gap-6 text-sm leading-relaxed text-[#5B4F3E] md:grid-cols-3">
@@ -161,7 +162,7 @@ export default function TexasIntestacyCalculatorPage() {
 
           <section className="grid gap-8 md:grid-cols-[1.25fr_0.75fr]" aria-labelledby="limits-heading">
             <div>
-              <h2 id="limits-heading" className="font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2D2A26]">
+              <h2 id="limits-heading" className="font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] text-[#2D2A26]">
                 Facts this short calculator cannot resolve
               </h2>
               <p className="mt-5 leading-relaxed text-[#5B4F3E]">
@@ -201,7 +202,7 @@ export default function TexasIntestacyCalculatorPage() {
           </section>
 
           <section aria-labelledby="faq-heading">
-            <h2 id="faq-heading" className="font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2D2A26]">Texas intestacy questions</h2>
+            <h2 id="faq-heading" className="font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] text-[#2D2A26]">Texas intestacy questions</h2>
             <div className="mt-6 space-y-4">
               {faqs.map((faq) => (
                 <details key={faq.question} className="rounded-xl border border-[#E8E0D6] bg-white px-5 py-4">

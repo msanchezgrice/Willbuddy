@@ -25,12 +25,11 @@ test('voice and guided modes expose non-destructive section navigation', async (
 });
 
 test('duration promises are consistent at fifteen total and four or less per section', async () => {
-  const [sections, session, prompt, marketing, footer] = await Promise.all([
+  const [sections, session, prompt, marketing] = await Promise.all([
     read('src/lib/gemini/sections.ts'),
     read('src/app/session/[id]/page.tsx'),
     read('src/lib/gemini/system-prompt.ts'),
     read('src/app/(marketing)/page.tsx'),
-    read('src/components/layout/Footer.tsx'),
   ]);
 
   assert.match(sections, /TOTAL_PLAN_ESTIMATED_MINUTES = 15/);
@@ -40,9 +39,8 @@ test('duration promises are consistent at fifteen total and four or less per sec
       .length,
     5,
   );
-  assert.match(session, /About 15 minutes total/);
+  assert.match(session, /about 15 minutes total/i);
   assert.match(session, /4 minutes or less/);
   assert.match(prompt, /about 15 minutes total/);
   assert.match(marketing, /about 15 minutes total/);
-  assert.match(footer, /~15 min plan/);
 });

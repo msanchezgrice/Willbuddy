@@ -1,6 +1,6 @@
 # WillBuddy tool posts — 2026-07-13
 
-These posts are approved for the WillBuddy product account only. Before posting through the X API, `GET /2/users/me` must return the verified WillBuddy handle. Never publish these from `@msanchezgrice` or an unverified account.
+These posts are approved for the WillBuddy product account only. Before posting through the X API, `GET /2/users/me` must return the verified WillBuddy handle. Never publish these from a personal account or an unverified account.
 
 ## Recommended sequence
 

@@ -36,6 +36,7 @@ export const metadata: Metadata = {
       "Model transparent, editable ranges for wills, living trusts, funding work, and probate-related paths in Texas.",
     url: canonicalPath,
     type: "website",
+    images: ["/opengraph-image"],
   },
 };
 
@@ -80,18 +81,15 @@ export default function TexasEstatePlanningCostCalculatorPage() {
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <section className="border-b border-[#E8E0D6] bg-[#F0EBE4]/55 px-4 py-4 sm:px-6 md:py-20">
-        <div className="mx-auto max-w-5xl">
-          <nav aria-label="Breadcrumb" className="mb-7 hidden text-sm text-[#7F7467] md:block">
+      <section className="border-b border-[#E8E0D6] bg-[#F0EBE4]/55 px-5 py-4 sm:px-8 md:py-20">
+        <div className="mx-auto max-w-6xl">
+          <nav aria-label="Breadcrumb" className="mb-7 hidden text-sm text-[#6F6455] md:block">
             <Link href="/tools" className="inline-flex items-center gap-1.5 hover:text-[#2D2A26]">
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Estate-planning tools
             </Link>
           </nav>
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5B7A5E] md:text-xs">
-            Will · trust · probate paths
-          </p>
-          <h1 className="mt-1 max-w-4xl font-[family-name:var(--font-heading)] text-2xl font-bold leading-tight text-[#2D2A26] md:mt-4 md:text-6xl">
+          <h1 className="mt-1 max-w-4xl font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] leading-tight text-[#2D2A26] md:mt-4 md:text-5xl">
             Compare Texas estate-planning cost ranges without fake precision.
           </h1>
           <p className="mt-2 text-sm font-semibold text-[#304733] md:mt-4 md:text-base">
@@ -110,17 +108,17 @@ export default function TexasEstatePlanningCostCalculatorPage() {
         </div>
       </section>
 
-      <section id="calculator" className="px-3 py-3 sm:px-6 md:py-16" aria-label="Texas estate-planning cost calculator">
+      <section id="calculator" className="px-3 py-3 sm:px-8 md:py-16" aria-label="Texas estate-planning cost calculator">
         <div className="mx-auto max-w-6xl">
           <TexasEstateCostCalculator />
         </div>
       </section>
 
-      <article className="px-6 pb-20">
+      <article className="px-5 pb-20 pt-12 sm:px-8 md:pt-0">
         <div className="mx-auto max-w-4xl space-y-14">
           <section aria-labelledby="method-heading">
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#5B7A5E]">Transparent methodology</p>
-            <h2 id="method-heading" className="mt-3 font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2D2A26]">
+            <p className="text-sm font-semibold text-[#446348]">Transparent methodology</p>
+            <h2 id="method-heading" className="mt-3 font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] text-[#2D2A26]">
               What the calculator actually does
             </h2>
             <div className="mt-6 grid gap-5 md:grid-cols-2">
@@ -153,7 +151,7 @@ export default function TexasEstatePlanningCostCalculatorPage() {
 
           <section className="grid gap-8 md:grid-cols-[0.9fr_1.1fr]" aria-labelledby="source-heading">
             <div>
-              <h2 id="source-heading" className="font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2D2A26]">
+              <h2 id="source-heading" className="font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] text-[#2D2A26]">
                 Legal context behind the model
               </h2>
               <p className="mt-5 text-sm leading-relaxed text-[#5B4F3E]">
@@ -190,7 +188,7 @@ export default function TexasEstatePlanningCostCalculatorPage() {
           </section>
 
           <section aria-labelledby="cost-faq-heading">
-            <h2 id="cost-faq-heading" className="font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2D2A26]">Texas estate-planning cost questions</h2>
+            <h2 id="cost-faq-heading" className="font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] text-[#2D2A26]">Texas estate-planning cost questions</h2>
             <div className="mt-6 space-y-4">
               {faqs.map((faq) => (
                 <details key={faq.question} className="rounded-xl border border-[#E8E0D6] bg-white px-5 py-4">

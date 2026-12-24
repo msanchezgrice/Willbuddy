@@ -64,7 +64,7 @@ export function ContactForm() {
       onSubmit={onSubmit}
       data-testid="contact-form"
       data-agent-form="contact"
-      className="space-y-5 rounded-2xl border border-[#E8E0D6] bg-white p-6 shadow-sm md:p-8"
+      className="space-y-5 rounded-2xl border border-[#E8E0D6] bg-white p-6 md:p-8"
     >
       <div>
         <label
@@ -74,7 +74,7 @@ export function ContactForm() {
           Name
         </label>
         <input
-          className="w-full rounded-xl border border-[#E8E0D6] bg-[#FAF8F5] px-4 py-3 text-sm outline-none transition focus:border-[#5B7A5E]"
+          className="w-full rounded-lg border border-[#A99D8B] bg-white px-4 py-3 text-base outline-none transition focus:border-moss focus:ring-2 focus:ring-moss/25"
           id="name"
           name="name"
           type="text"
@@ -91,7 +91,7 @@ export function ContactForm() {
           Email
         </label>
         <input
-          className="w-full rounded-xl border border-[#E8E0D6] bg-[#FAF8F5] px-4 py-3 text-sm outline-none transition focus:border-[#5B7A5E]"
+          className="w-full rounded-lg border border-[#A99D8B] bg-white px-4 py-3 text-base outline-none transition focus:border-moss focus:ring-2 focus:ring-moss/25"
           id="email"
           name="email"
           type="email"
@@ -108,7 +108,7 @@ export function ContactForm() {
           Topic
         </label>
         <select
-          className="w-full rounded-xl border border-[#E8E0D6] bg-[#FAF8F5] px-4 py-3 text-sm outline-none transition focus:border-[#5B7A5E]"
+          className="w-full rounded-lg border border-[#A99D8B] bg-white px-4 py-3 text-base outline-none transition focus:border-moss focus:ring-2 focus:ring-moss/25"
           id="topic"
           name="topic"
           defaultValue="Support"
@@ -127,7 +127,7 @@ export function ContactForm() {
           Message
         </label>
         <textarea
-          className="min-h-36 w-full rounded-xl border border-[#E8E0D6] bg-[#FAF8F5] px-4 py-3 text-sm outline-none transition focus:border-[#5B7A5E]"
+          className="min-h-36 w-full rounded-lg border border-[#A99D8B] bg-white px-4 py-3 text-base outline-none transition focus:border-moss focus:ring-2 focus:ring-moss/25"
           id="message"
           name="message"
           maxLength={4000}
@@ -146,7 +146,7 @@ export function ContactForm() {
         />
       </div>
       <button
-        className="w-full rounded-full bg-[#5B7A5E] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#5B7A5E]/20 transition hover:bg-[#4A6A4D] disabled:cursor-not-allowed disabled:opacity-60"
+        className="w-full rounded-lg bg-pine px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#35513F] disabled:cursor-not-allowed disabled:opacity-60"
         type="submit"
         disabled={pending}
         data-testid="contact-submit"
@@ -158,7 +158,7 @@ export function ContactForm() {
         <p
           className={
             status.type === "success"
-              ? "text-sm font-medium text-[#5B7A5E]"
+              ? "text-sm font-medium text-[#446348]"
               : "text-sm font-medium text-red-700"
           }
           role="status"

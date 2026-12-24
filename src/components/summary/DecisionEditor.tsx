@@ -4,6 +4,7 @@ import { useState } from "react";
 import { confirmOwnedDecisions, updateOwnedDecision } from "@/lib/session-children-client";
 import type { Decision, Section } from "@/types";
 import { SECTIONS, SECTION_LABELS } from "@/types";
+import { decisionLabel } from "@/lib/sections/decision-label";
 
 interface DecisionEditorProps {
   decisions: Decision[];
@@ -74,20 +75,16 @@ export function DecisionEditor({ decisions, sessionId }: DecisionEditorProps) {
   function getConfidenceBadge(confidence: Decision["confidence"]) {
     switch (confidence) {
       case "decisive":
-        return (
-          <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#5B7A5E]/10 text-[#5B7A5E]">
-            Decisive
-          </span>
-        );
+        return null;
       case "needs_discussion":
         return (
-          <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">
-            Needs Discussion
+          <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">
+            Needs discussion
           </span>
         );
       case "flagged":
         return (
-          <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-red-100 text-red-700">
+          <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-red-100 text-red-800">
             Flagged
           </span>
         );
@@ -95,14 +92,14 @@ export function DecisionEditor({ decisions, sessionId }: DecisionEditorProps) {
   }
 
   return (
-    <div className="max-w-5xl mx-auto px-6 py-12">
+    <div className="mx-auto w-full max-w-[68rem] px-5 py-12 sm:px-8">
       {errorMessage && <p role="alert" className="mb-4 text-sm text-red-700">{errorMessage}</p>}
       <div className="flex items-center justify-between mb-8">
-        <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#5B4F3E]">
-          Your Decisions
+        <h2 className="font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] text-[#5B4F3E]">
+          Your decisions
         </h2>
         {allConfirmed && (
-          <span className="inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-full bg-[#5B7A5E]/10 text-[#5B7A5E]">
+          <span className="inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-full bg-[#5B7A5E]/10 text-[#446348]">
             <CheckIcon />
             All decisions confirmed
           </span>
@@ -123,39 +120,41 @@ export function DecisionEditor({ decisions, sessionId }: DecisionEditorProps) {
                 {SECTION_LABELS[section]}
               </h3>
 
-              <div className="space-y-3">
+              <div>
                 {sectionDecisions.map((decision) => (
                   <div
                     key={decision.id}
-                    className="flex items-start gap-3 p-3 rounded-xl hover:bg-[#FAF8F5] transition-colors"
+                    className="flex items-start gap-3 border-t border-[#E8E0D6] py-4 first:border-t-0"
                   >
                     {/* Confirmation checkbox */}
-                    <label className="flex items-center mt-1 cursor-pointer">
+                    <label className="-m-2.5 flex cursor-pointer p-3">
                       <input
                         type="checkbox"
+                        aria-label={`Confirm ${decisionLabel(decision.key)}`}
                         checked={decision.user_confirmed}
                         disabled={saving}
                         onChange={() => toggleConfirmed(decision.id, decision.user_confirmed)}
-                        className="w-4 h-4 rounded border-[#E8E0D6] text-[#5B7A5E] focus:ring-[#5B7A5E] cursor-pointer"
+                        className="size-5 cursor-pointer accent-moss"
                       />
                     </label>
 
                     {/* Decision content */}
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 mb-1">
-                        <span className="text-sm font-medium text-[#5B4F3E] capitalize">
-                          {decision.key.replace(/_/g, " ")}
+                      <div className="mb-1 flex flex-wrap items-center gap-2">
+                        <span className="text-[15px] font-semibold text-[#5B4F3E] first-letter:uppercase inline-block">
+                          {decisionLabel(decision.key)}
                         </span>
                         {getConfidenceBadge(decision.confidence)}
                       </div>
 
                       {editingId === decision.id ? (
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                           <input
                             type="text"
+                            aria-label={`Edit ${decisionLabel(decision.key)}`}
                             value={editValue}
                             onChange={(e) => setEditValue(e.target.value)}
-                            className="flex-1 text-sm text-[#5A5248] border border-[#5B7A5E] rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#5B7A5E]/30"
+                            className="h-11 min-w-0 flex-1 basis-60 rounded-lg border border-moss px-3 text-base text-pen outline-none focus:ring-2 focus:ring-moss/25"
                             autoFocus
                             onKeyDown={(e) => {
                               if (e.key === "Enter") saveEdit(decision.id);
@@ -165,27 +164,31 @@ export function DecisionEditor({ decisions, sessionId }: DecisionEditorProps) {
                           <button
                             onClick={() => saveEdit(decision.id)}
                             disabled={saving}
-                            className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#5B7A5E] text-white hover:bg-[#4A6A4D] transition-colors disabled:opacity-50"
+                            className="min-h-11 rounded-lg bg-pine px-4 text-sm font-semibold text-white transition-colors hover:bg-[#35513F] disabled:opacity-50"
                           >
                             Save
                           </button>
                           <button
                             onClick={() => setEditingId(null)}
-                            className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-[#E8E0D6] text-[#9B8E7E] hover:bg-[#FAF8F5] transition-colors"
+                            className="min-h-11 rounded-lg px-3 text-sm font-semibold text-[#5B4F3E] transition-colors hover:bg-[#F0EBE4]"
                           >
                             Cancel
                           </button>
                         </div>
                       ) : (
-                        <p
-                          onClick={() => startEditing(decision)}
-                          className="text-sm text-[#5A5248] cursor-pointer hover:text-[#5B7A5E] transition-colors"
-                          title="Click to edit"
-                        >
-                          {decision.value}
-                        </p>
+                        <p className="break-words leading-relaxed text-[#2D2A26]">{decision.value}</p>
                       )}
                     </div>
+                    {editingId !== decision.id && (
+                      <button
+                        type="button"
+                        onClick={() => startEditing(decision)}
+                        aria-label={`Edit ${decisionLabel(decision.key)}`}
+                        className="-my-2 min-h-11 shrink-0 px-2 text-[15px] font-semibold text-moss underline decoration-[#A8B9AA] underline-offset-4 hover:decoration-moss"
+                      >
+                        Edit
+                      </button>
+                    )}
                   </div>
                 ))}
               </div>
@@ -196,17 +199,17 @@ export function DecisionEditor({ decisions, sessionId }: DecisionEditorProps) {
 
       {/* Confirm All button */}
       {!allConfirmed && localDecisions.length > 0 && (
-        <div className="mt-8 text-center">
+        <div className="mt-8">
           <button
             onClick={confirmAll}
             disabled={saving}
-            className="inline-flex items-center gap-2 bg-[#5B7A5E] hover:bg-[#4A6A4D] text-white font-semibold px-8 py-3.5 rounded-full shadow-lg shadow-[#5B7A5E]/25 transition-all hover:-translate-y-0.5 disabled:opacity-50"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-pine px-6 font-semibold text-white transition-colors hover:bg-[#35513F] disabled:opacity-50"
           >
             <CheckIcon />
-            Confirm All Decisions
+            Confirm all decisions
           </button>
-          <p className="text-xs text-[#9B8E7E] mt-3">
-            Mark all decisions as verified before generating final documents.
+          <p className="mt-3 text-sm text-[#6F6455]">
+            Check each answer first. You can still edit after confirming.
           </p>
         </div>
       )}
