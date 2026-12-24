@@ -36,6 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: post.date,
       modifiedTime: post.dateModified ?? post.date,
       authors: [post.author],
+      images: ["/opengraph-image"],
     },
     twitter: {
       card: "summary_large_image",
@@ -128,7 +129,7 @@ export default async function BlogPostPage({ params }: Props) {
       <article className="mx-auto max-w-2xl">
         <nav
           aria-label="Breadcrumb"
-          className={`mb-8 flex flex-wrap items-center gap-2 text-sm font-medium text-[#9B8E7E] ${
+          className={`mb-8 flex flex-wrap items-center gap-2 text-sm font-medium text-[#6F6455] ${
             hasDecisionTool ? "max-md:hidden" : ""
           }`}
         >
@@ -143,11 +144,11 @@ export default async function BlogPostPage({ params }: Props) {
         </nav>
 
         <div
-          className={`mb-4 flex flex-wrap items-center gap-3 text-xs font-medium text-[#9B8E7E] ${
+          className={`mb-4 flex flex-wrap items-center gap-3 text-xs font-medium text-[#6F6455] ${
             hasDecisionTool ? "max-md:hidden" : ""
           }`}
         >
-          <span className="rounded-full bg-[#5B7A5E]/10 px-3 py-1 text-[#5B7A5E]">
+          <span className="rounded-full bg-[#5B7A5E]/10 px-3 py-1 text-[#446348]">
             {post.category}
           </span>
           <span>{formatPostDate(post.date)}</span>
@@ -158,12 +159,12 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
 
         {hasDecisionTool && (
-          <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5B7A5E] md:hidden">
+          <p className="mb-1 text-[11px] font-semibold text-[#446348] md:hidden">
             Free Texas decision tool
           </p>
         )}
         <h1
-          className={`font-[family-name:var(--font-heading)] font-bold leading-tight text-[#2D2A26] md:text-4xl ${
+          className={`font-[family-name:var(--font-heading)] tracking-[-0.015em] leading-tight text-[#2D2A26] md:text-4xl ${
             hasDecisionTool ? "text-2xl" : "text-3xl"
           }`}
         >
@@ -204,7 +205,7 @@ export default async function BlogPostPage({ params }: Props) {
           <section className="mt-14" aria-labelledby="article-faq-heading">
             <h2
               id="article-faq-heading"
-              className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2D2A26]"
+              className="font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] text-[#2D2A26]"
             >
               Frequently asked questions
             </h2>
@@ -225,7 +226,7 @@ export default async function BlogPostPage({ params }: Props) {
                       href={faq.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-3 inline-block text-sm font-medium text-[#5B7A5E] underline underline-offset-2"
+                      className="mt-3 inline-block text-sm font-medium text-[#446348] underline underline-offset-2"
                     >
                       Source: {faq.sourceLabel ?? "Official Texas source"}
                     </a>
@@ -236,18 +237,18 @@ export default async function BlogPostPage({ params }: Props) {
           </section>
         )}
 
-        <div className="mt-12 rounded-2xl bg-[#5B7A5E] px-7 py-9 text-center text-white">
+        <div className="mt-12 rounded-2xl bg-pine px-7 py-9 text-center text-white">
           <h2 className="font-[family-name:var(--font-heading)] text-xl font-bold">
-            Talk through your own plan
+            Start your own plan
           </h2>
           <p className="mx-auto mt-2 max-w-md text-sm text-white/90">
-            WillBuddy walks you through wills, guardianship, and powers of
-            attorney by voice — then generates Texas draft documents for
+            WillBuddy asks one question at a time about wills, guardianship, and
+            powers of attorney, then turns your answers into Texas drafts for
             attorney review.
           </p>
           <Link
             href="/onboarding"
-            className="mt-5 inline-block rounded-full bg-white px-7 py-3 font-semibold text-[#2D2A26] transition-all hover:-translate-y-0.5"
+            className="mt-5 inline-block rounded-lg bg-white px-7 py-3 font-semibold text-[#2D2A26] transition-all"
           >
             Start your estate plan
           </Link>
@@ -264,9 +265,9 @@ export default async function BlogPostPage({ params }: Props) {
               <Link
                 key={p.slug}
                 href={`/blog/${p.slug}`}
-                className="group block rounded-xl border border-[#E8E0D6] bg-white p-5 transition-all hover:-translate-y-0.5 hover:shadow-md"
+                className="group block rounded-xl border border-[#E8E0D6] bg-white p-5 transition-all hover:shadow-md"
               >
-                <span className="text-xs font-medium text-[#5B7A5E]">
+                <span className="text-xs font-medium text-[#446348]">
                   {p.category}
                 </span>
                 <h3 className="mt-1 font-[family-name:var(--font-heading)] font-bold text-[#2D2A26] group-hover:text-[#4A6A4D]">

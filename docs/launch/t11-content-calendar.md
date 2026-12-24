@@ -2,9 +2,9 @@
 
 Updated: 2026-06-27
 
-Purpose: seed the Warm Start recurring topics for `tweets_news`, `fb_page_post`, and `channel_video` after Miguel approves post-launch recurring automation activation.
+Purpose: seed the Warm Start recurring topics for `tweets_news`, `fb_page_post`, and `channel_video` after the owner approves post-launch recurring automation activation.
 
-Do not post any item without Miguel approval.
+Do not post any item without the owner approval.
 
 ## Week 1 Drafts
 
@@ -57,4 +57,4 @@ Short video concept:
 - X requires a verified owned handle and profile URL.
 - Facebook requires a verified owned page URL and stable page/profile ID.
 - YouTube requires a verified owned channel URL.
-- Recurring automations must stay disabled until the launch pack activation gate is met and Miguel approves moving WillBuddy into post-launch recurring mode.
+- Recurring automations must stay disabled until the launch pack activation gate is met and the owner approves moving WillBuddy into post-launch recurring mode.

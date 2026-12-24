@@ -90,12 +90,12 @@ export default async function CoupleComparePage({ params }: Props) {
   return (
     <main className="min-h-screen bg-[#FAF8F5] pb-24">
       {/* Hero */}
-      <div className="bg-[#5B7A5E] px-6 py-16 text-white">
+      <div className="bg-pine px-6 py-16 text-white">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-wide text-white/80">
+          <p className="text-xs font-semibold text-white/80">
             Couple Comparison
           </p>
-          <h1 className="mt-2 font-[family-name:var(--font-heading)] text-3xl font-bold md:text-4xl">
+          <h1 className="mt-2 font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] md:text-4xl">
             You and {themName} agreed on {comparison.agreements.length} of{" "}
             {comparison.totalKeys} decisions
           </h1>
@@ -115,7 +115,7 @@ export default async function CoupleComparePage({ params }: Props) {
               <span className="flex size-8 items-center justify-center rounded-full bg-amber-100 text-amber-700">
                 !
               </span>
-              <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2D2A26]">
+              <h2 className="font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] text-[#2D2A26]">
                 Needs discussion ({comparison.disagreements.length})
               </h2>
             </div>
@@ -142,7 +142,7 @@ export default async function CoupleComparePage({ params }: Props) {
               <span className="flex size-8 items-center justify-center rounded-full bg-sky-100 text-sky-700">
                 ?
               </span>
-              <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2D2A26]">
+              <h2 className="font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] text-[#2D2A26]">
                 Only one of you answered ({comparison.onlyOneAnswered.length})
               </h2>
             </div>
@@ -154,7 +154,7 @@ export default async function CoupleComparePage({ params }: Props) {
                     key={`${o.section}.${o.key}`}
                     className="rounded-xl border border-[#E8E0D6] bg-white p-4"
                   >
-                    <p className="text-xs font-semibold uppercase tracking-wide text-[#9B8E7E]">
+                    <p className="text-xs font-semibold text-[#6F6455]">
                       {SECTION_LABELS[o.section as Section]} · {formatKey(o.key)}
                     </p>
                     <p className="mt-1 text-sm text-[#2D2A26]">
@@ -180,7 +180,7 @@ export default async function CoupleComparePage({ params }: Props) {
           <section className="mb-12">
             <details className="rounded-2xl border border-[#E8E0D6] bg-white">
               <summary className="flex cursor-pointer items-center gap-3 px-6 py-4">
-                <span className="flex size-8 items-center justify-center rounded-full bg-[#5B7A5E]/10 text-[#5B7A5E]">
+                <span className="flex size-8 items-center justify-center rounded-full bg-[#5B7A5E]/10 text-[#446348]">
                   ✓
                 </span>
                 <h2 className="font-[family-name:var(--font-heading)] text-lg font-bold text-[#2D2A26]">
@@ -193,7 +193,7 @@ export default async function CoupleComparePage({ params }: Props) {
                     key={d.id}
                     className="rounded-lg border border-[#F0EBE4] bg-[#FAF8F5] px-4 py-3"
                   >
-                    <p className="text-xs font-semibold uppercase tracking-wide text-[#9B8E7E]">
+                    <p className="text-xs font-semibold text-[#6F6455]">
                       {SECTION_LABELS[d.section]} · {formatKey(d.key)}
                     </p>
                     <p className="mt-1 text-sm text-[#2D2A26]">{d.value}</p>
@@ -215,7 +215,7 @@ export default async function CoupleComparePage({ params }: Props) {
           </p>
           <Link
             href={`/summary/${couple.primary_session_id}`}
-            className="mt-4 inline-block rounded-xl bg-[#5B7A5E] px-6 py-3 text-sm font-semibold text-white"
+            className="mt-4 inline-block rounded-lg bg-pine px-6 py-3 text-sm font-semibold text-white"
           >
             Go to documents
           </Link>
@@ -244,7 +244,7 @@ function DisagreementCard({
 }) {
   return (
     <div className="rounded-2xl border border-[#E8E0D6] bg-white p-5 shadow-sm">
-      <p className="text-xs font-semibold uppercase tracking-wide text-[#9B8E7E]">
+      <p className="text-xs font-semibold text-[#6F6455]">
         {SECTION_LABELS[section]} · {formatKey(keyName)}
       </p>
       <div className="mt-4 grid gap-4 md:grid-cols-2">
@@ -266,7 +266,7 @@ function Side({
 }) {
   return (
     <div className="rounded-xl bg-[#FAF8F5] p-4">
-      <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: accent }}>
+      <p className="text-xs font-semibold" style={{ color: accent }}>
         {label}
       </p>
       <p className="mt-2 text-sm font-medium text-[#2D2A26]">{decision.value}</p>
@@ -283,7 +283,7 @@ function WaitingState({ coupleToken }: { coupleToken: string }) {
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#FAF8F5] px-4">
       <div className="w-full max-w-md rounded-2xl border border-[#E8E0D6] bg-white p-8 text-center shadow-sm">
-        <h1 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2D2A26]">
+        <h1 className="font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] text-[#2D2A26]">
           Waiting for your partner
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-[#5A5550]">
@@ -291,7 +291,7 @@ function WaitingState({ coupleToken }: { coupleToken: string }) {
           partner finishes their session.
         </p>
         <div className="mt-6 rounded-xl bg-[#F0EBE4] px-4 py-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[#9B8E7E]">
+          <p className="text-xs font-semibold text-[#6F6455]">
             Invite link
           </p>
           <p className="mt-1 break-all text-xs text-[#2D2A26]">
@@ -313,10 +313,10 @@ function NotFoundState() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#FAF8F5] px-4">
       <div className="text-center">
-        <h1 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2D2A26]">
+        <h1 className="font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] text-[#2D2A26]">
           Comparison not found
         </h1>
-        <Link href="/" className="mt-4 inline-block text-sm text-[#5B7A5E] underline">
+        <Link href="/" className="mt-4 inline-block text-sm text-[#446348] underline">
           Go home
         </Link>
       </div>

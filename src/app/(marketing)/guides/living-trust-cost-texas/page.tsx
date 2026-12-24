@@ -38,6 +38,7 @@ export const metadata: Metadata = {
     publishedTime: reviewedOn,
     modifiedTime: reviewedOn,
     authors: ["WillBuddy Editorial Team"],
+    images: ["/opengraph-image"],
   },
 };
 
@@ -103,17 +104,17 @@ export default function LivingTrustCostTexasPage() {
         }}
       />
 
-      <header className="border-b border-[#E8E0D6] bg-[#F0EBE4]/60 px-6 py-14 md:py-20">
+      <header className="border-b border-[#E8E0D6] bg-[#F0EBE4]/60 px-5 sm:px-8 py-14 md:py-20">
         <div className="mx-auto max-w-3xl">
-          <nav aria-label="Breadcrumb" className="text-sm text-[#7F7467]">
+          <nav aria-label="Breadcrumb" className="text-sm text-[#6F6455]">
             <Link href="/">Home</Link> <span aria-hidden="true">/</span>{" "}
             <Link href="/guides">Guides</Link> <span aria-hidden="true">/</span>{" "}
             <span>Living trust cost in Texas</span>
           </nav>
-          <p className="mt-8 text-sm font-semibold uppercase tracking-[0.18em] text-[#5B7A5E]">
+          <p className="mt-8 text-sm font-semibold text-[#446348]">
             Texas trust cost guide
           </p>
-          <h1 className="mt-4 font-[family-name:var(--font-heading)] text-4xl font-bold leading-tight text-[#2D2A26] md:text-6xl">
+          <h1 className="mt-4 font-[family-name:var(--font-heading)] text-4xl tracking-[-0.015em] leading-tight text-[#2D2A26] md:text-5xl">
             The real cost of a living trust is the complete system.
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-[#5B4F3E]">
@@ -133,12 +134,12 @@ export default function LivingTrustCostTexasPage() {
           </div>
           <Link
             href="/tools/texas-estate-planning-cost-calculator"
-            className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#5B7A5E] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#4A6A4D]"
+            className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg bg-pine px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#35513F]"
           >
             Model a Texas planning-cost scenario
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
-          <p className="mt-3 max-w-2xl text-xs leading-relaxed text-[#7F7467]">
+          <p className="mt-3 max-w-2xl text-xs leading-relaxed text-[#6F6455]">
             The calculator uses published planning ranges and your selected
             scenario for education only. It is not a quote, fee prediction, or
             legal recommendation.
@@ -146,10 +147,10 @@ export default function LivingTrustCostTexasPage() {
         </div>
       </header>
 
-      <article className="px-6 py-14 md:py-20">
+      <article className="px-5 sm:px-8 py-14 md:py-20">
         <div className="mx-auto max-w-3xl space-y-14">
           <section>
-            <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2D2A26]">
+            <h2 className="font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] text-[#2D2A26]">
               A better formula than one flat number
             </h2>
             <div className="mt-6 rounded-2xl border border-[#D8CDBF] bg-[#F0EBE4]/70 p-6 text-center font-[family-name:var(--font-heading)] text-xl font-bold leading-relaxed text-[#2D2A26]">
@@ -180,7 +181,7 @@ export default function LivingTrustCostTexasPage() {
           </section>
 
           <section>
-            <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2D2A26]">
+            <h2 className="font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] text-[#2D2A26]">
               Six cost buckets to put on every quote
             </h2>
             <div className="mt-7 space-y-5">
@@ -231,7 +232,7 @@ export default function LivingTrustCostTexasPage() {
           </section>
 
           <section>
-            <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2D2A26]">
+            <h2 className="font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] text-[#2D2A26]">
               Why funding changes the price—and the outcome
             </h2>
             <div className="mt-5 space-y-4 leading-relaxed text-[#5B4F3E]">
@@ -267,7 +268,7 @@ export default function LivingTrustCostTexasPage() {
           </section>
 
           <section>
-            <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2D2A26]">
+            <h2 className="font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] text-[#2D2A26]">
               Compare trust cost with the right alternative
             </h2>
             <div className="mt-5 space-y-4 leading-relaxed text-[#5B4F3E]">
@@ -301,7 +302,7 @@ export default function LivingTrustCostTexasPage() {
           </section>
 
           <section>
-            <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2D2A26]">
+            <h2 className="font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] text-[#2D2A26]">
               A copy-ready quote checklist
             </h2>
             <ol className="mt-6 space-y-3 text-[#5B4F3E]">
@@ -318,7 +319,7 @@ export default function LivingTrustCostTexasPage() {
                 "What work and likely professional fees may arise for the successor trustee?",
               ].map((question, index) => (
                 <li key={question} className="flex gap-4 rounded-xl bg-[#F0EBE4]/60 p-4 leading-relaxed">
-                  <span className="font-bold text-[#5B7A5E]">{index + 1}.</span>
+                  <span className="font-bold text-[#446348]">{index + 1}.</span>
                   <span>{question}</span>
                 </li>
               ))}
@@ -326,7 +327,7 @@ export default function LivingTrustCostTexasPage() {
           </section>
 
           <section>
-            <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2D2A26]">
+            <h2 className="font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] text-[#2D2A26]">
               Warning signs in a price pitch
             </h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -347,7 +348,7 @@ export default function LivingTrustCostTexasPage() {
           </section>
 
           <section>
-            <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2D2A26]">
+            <h2 className="font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] text-[#2D2A26]">
               Frequently asked questions
             </h2>
             <div className="mt-6 space-y-4">
@@ -361,7 +362,7 @@ export default function LivingTrustCostTexasPage() {
           </section>
 
           <section className="rounded-3xl bg-[#365239] p-7 text-white md:p-10">
-            <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold">
+            <h2 className="font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em]">
               Walk into the quote meeting organized
             </h2>
             <p className="mt-4 max-w-2xl leading-relaxed text-white/85">
@@ -377,7 +378,7 @@ export default function LivingTrustCostTexasPage() {
             </p>
             <Link
               href="/onboarding"
-              className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-[#2D2A26]"
+              className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-lg bg-white px-6 py-3 font-semibold text-[#2D2A26]"
             >
               Organize my decisions
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -400,7 +401,7 @@ function CostBucket({
 }) {
   return (
     <div className="rounded-2xl border border-[#E8E0D6] bg-white p-6">
-      <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#5B7A5E]">{number}</p>
+      <p className="text-xs font-bold text-[#446348]">{number}</p>
       <h3 className="mt-2 font-[family-name:var(--font-heading)] text-xl font-bold text-[#2D2A26]">{title}</h3>
       <p className="mt-3 leading-relaxed text-[#5B4F3E]">{children}</p>
     </div>

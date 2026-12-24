@@ -34,17 +34,17 @@ function NumberField({
     <label className="block">
       <span className="text-xs font-semibold leading-tight text-[#4F463B]">{label}</span>
       <span className="mt-1.5 flex items-center rounded-lg border border-[#D8CDBF] bg-white focus-within:border-[#5B7A5E] focus-within:ring-2 focus-within:ring-[#5B7A5E]/20">
-        {prefix && <span className="pl-3 text-sm text-[#7F7467]">{prefix}</span>}
+        {prefix && <span className="pl-3 text-sm text-[#6F6455]">{prefix}</span>}
         <input
           type="number"
           min="0"
           step={suffix === "%" ? "0.1" : "100"}
           value={Number.isFinite(value) ? value : ""}
           onChange={(event) => onChange(event.target.valueAsNumber || 0)}
-          className="min-w-0 flex-1 bg-transparent px-2 py-2.5 font-mono text-sm text-[#2D2A26] outline-none"
+          className="min-w-0 flex-1 bg-transparent px-2 py-2.5 tabular-nums text-sm text-[#2D2A26] outline-none"
           aria-label={label}
         />
-        {suffix && <span className="pr-3 text-sm text-[#7F7467]">{suffix}</span>}
+        {suffix && <span className="pr-3 text-sm text-[#6F6455]">{suffix}</span>}
       </span>
     </label>
   );
@@ -106,9 +106,9 @@ function ResultRow({
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
           <p className="font-semibold text-[#2D2A26]">{label}</p>
-          <p className="mt-0.5 text-xs text-[#7F7467]">{timing}</p>
+          <p className="mt-0.5 text-xs text-[#6F6455]">{timing}</p>
         </div>
-        <p className="whitespace-nowrap font-mono text-lg font-bold text-[#304733]">
+        <p className="whitespace-nowrap tabular-nums text-lg font-bold text-[#304733]">
           {currency.format(range.low)}–{currency.format(range.high)}
         </p>
       </div>
@@ -148,7 +148,7 @@ export function TexasEstateCostCalculator() {
   }
 
   return (
-    <div className="overflow-hidden rounded-[1.75rem] border border-[#D8CDBF] bg-white shadow-[0_24px_80px_rgba(68,54,41,0.10)]">
+    <div className="overflow-hidden rounded-2xl border border-[#D8CDBF] bg-white shadow-[0_24px_80px_rgba(68,54,41,0.10)]">
       <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
         <section className="border-b border-[#D8CDBF] bg-[#F0EBE4]/65 p-5 sm:p-7 lg:border-b-0 lg:border-r">
           <div className="flex items-center gap-3">
@@ -156,7 +156,7 @@ export function TexasEstateCostCalculator() {
               <Calculator className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5B7A5E]">
+              <p className="tabular-nums text-[11px] font-semibold text-[#446348]">
                 Editable illustration
               </p>
               <h2 className="font-[family-name:var(--font-heading)] text-xl font-bold text-[#2D2A26]">
@@ -191,18 +191,18 @@ export function TexasEstateCostCalculator() {
           >
             Update comparison
           </button>
-          <p className="mt-3 text-center text-[11px] leading-relaxed text-[#7F7467]">
+          <p className="mt-3 text-center text-[11px] leading-relaxed text-[#6F6455]">
             Amounts stay in this browser. Analytics record only that the tool
             was used—not your amounts.
           </p>
         </section>
 
         <section className="bg-[#FCFBF8] p-5 sm:p-7" aria-live="polite">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-[#5B7A5E]">
+          <p className="tabular-nums text-xs font-semibold text-[#446348]">
             Range ledger
           </p>
-          <h2 className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2D2A26]">
-            Compare timing—not “savings”
+          <h2 className="mt-2 font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] text-[#2D2A26]">
+            Compare timing, not savings
           </h2>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#6A5D4E]">
             Preparation costs happen now. Probate-related costs, if any, happen
@@ -218,7 +218,7 @@ export function TexasEstateCostCalculator() {
           </div>
 
           {calculationCount > 0 && (
-            <p className="mt-3 text-xs font-medium text-[#5B7A5E]">
+            <p className="mt-3 text-xs font-medium text-[#446348]">
               Comparison updated from your current assumptions.
             </p>
           )}

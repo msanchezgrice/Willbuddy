@@ -36,10 +36,10 @@ export function JoinInviteClient({ token, primaryName, alreadyJoined }: Props) {
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#FAF8F5] px-4">
       <div className="w-full max-w-md rounded-2xl border border-[#E8E0D6] bg-white p-8 shadow-sm">
-        <p className="text-xs font-semibold uppercase tracking-wide text-[#5B7A5E]">
+        <p className="text-xs font-semibold text-[#446348]">
           {alreadyJoined ? "Welcome back" : "You're invited"}
         </p>
-        <h1 className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2D2A26]">
+        <h1 className="mt-2 font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] text-[#2D2A26]">
           {alreadyJoined
             ? `Continue your session with ${primaryName}`
             : `${primaryName} wants to plan your estate together`}
@@ -61,7 +61,7 @@ export function JoinInviteClient({ token, primaryName, alreadyJoined }: Props) {
           type="button"
           onClick={handleAccept}
           disabled={busy}
-          className="mt-6 w-full rounded-xl bg-[#5B7A5E] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#4a6a4e] disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-6 w-full rounded-lg bg-pine px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#35513F] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {busy
             ? "Setting up your session..."

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { readOwnedTranscript } from "@/lib/session-children-client";
 import type { TranscriptEntry } from "@/types";
 
@@ -14,13 +14,6 @@ export function TranscriptViewer({ sessionId }: TranscriptViewerProps) {
   const [expanded, setExpanded] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (expanded && entries.length === 0) {
-      loadTranscript();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [expanded]);
 
   async function loadTranscript() {
     setLoading(true);
@@ -65,15 +58,18 @@ export function TranscriptViewer({ sessionId }: TranscriptViewerProps) {
   }
 
   return (
-    <div className="max-w-5xl mx-auto px-6 pb-12">
+    <div className="mx-auto w-full max-w-[68rem] px-5 pb-16 sm:px-8">
       <div className="bg-white rounded-[16px] border border-[#E8E0D6] overflow-hidden">
         {/* Toggle header */}
         <button
-          onClick={() => setExpanded(!expanded)}
+          onClick={() => {
+            setExpanded(!expanded);
+            if (!expanded && entries.length === 0) void loadTranscript();
+          }}
           className="w-full flex items-center justify-between p-6 hover:bg-[#FAF8F5] transition-colors"
         >
           <h2 className="font-[family-name:var(--font-heading)] text-xl font-bold text-[#5B4F3E]">
-            View Full Transcript
+            Session transcript
           </h2>
           <ChevronIcon expanded={expanded} />
         </button>
@@ -108,11 +104,11 @@ export function TranscriptViewer({ sessionId }: TranscriptViewerProps) {
               {errorMessage ? (
                 <p role="alert" className="py-6 text-center text-sm text-red-700">{errorMessage}</p>
               ) : loading ? (
-                <div className="text-center py-12 text-[#9B8E7E]">
+                <div className="text-center py-12 text-[#6F6455]">
                   Loading transcript...
                 </div>
               ) : filteredEntries.length === 0 ? (
-                <div className="text-center py-12 text-[#9B8E7E]">
+                <div className="text-center py-12 text-[#6F6455]">
                   {searchQuery ? "No messages match your search." : "No transcript entries found."}
                 </div>
               ) : (
@@ -133,7 +129,7 @@ export function TranscriptViewer({ sessionId }: TranscriptViewerProps) {
                       </p>
                       <p
                         className={`text-[10px] mt-1.5 ${
-                          entry.role === "user" ? "text-white/60" : "text-[#9B8E7E]"
+                          entry.role === "user" ? "text-white/60" : "text-[#6F6455]"
                         }`}
                       >
                         {formatTimestamp(entry.timestamp)}
@@ -153,7 +149,7 @@ export function TranscriptViewer({ sessionId }: TranscriptViewerProps) {
 function ChevronIcon({ expanded }: { expanded: boolean }) {
   return (
     <svg
-      className={`w-5 h-5 text-[#9B8E7E] transition-transform ${expanded ? "rotate-180" : ""}`}
+      className={`w-5 h-5 text-[#6F6455] transition-transform ${expanded ? "rotate-180" : ""}`}
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"
@@ -167,7 +163,7 @@ function ChevronIcon({ expanded }: { expanded: boolean }) {
 function SearchIcon() {
   return (
     <svg
-      className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9B8E7E]"
+      className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6F6455]"
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"

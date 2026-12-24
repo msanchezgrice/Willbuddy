@@ -56,11 +56,11 @@ Public check on 2026-06-27:
 - `https://x.com/mywillbuddy` returned 404.
 - `https://x.com/willbuddy` returned 200 but is not ownership proof and was not recorded as a WillBuddy primitive.
 
-Status: blocked on provider ownership/auth. Creating the profile, claiming/changing a handle, uploading assets, or saving a bio is a public account mutation and needs Miguel approval in a signed-in provider session.
+Status: blocked on provider ownership/auth. Creating the profile, claiming/changing a handle, uploading assets, or saving a bio is a public account mutation and needs the owner approval in a signed-in provider session.
 
 Setup steps after approval:
-1. Open X in Miguel's signed-in Chrome profile.
-2. Confirm the visible account is owned by Miguel or WillBuddy.
+1. Open X in the owner's signed-in Chrome profile.
+2. Confirm the visible account is owned by the owner or WillBuddy.
 3. Claim or rename to `@mywillbuddy` if available.
 4. Upload `public/brand/willbuddy-profile-avatar.png`.
 5. Upload `public/brand/willbuddy-x-cover.png`.
@@ -77,11 +77,11 @@ Public check on 2026-06-27:
 - Search results did not identify a WillBuddy-owned Facebook page for `mywillbuddy.com`.
 - `https://www.facebook.com/mywillbuddy` returned a public Facebook response, but public visibility is not ownership proof and no stable page ID was verified.
 
-Status: blocked on provider ownership/auth. Creating a page, changing a page URL, uploading cover/profile assets, or publishing a first post requires Miguel approval in a signed-in Facebook session.
+Status: blocked on provider ownership/auth. Creating a page, changing a page URL, uploading cover/profile assets, or publishing a first post requires the owner approval in a signed-in Facebook session.
 
 Setup steps after approval:
-1. Open Facebook Pages in Miguel's signed-in Chrome profile.
-2. Confirm the visible page/admin account is owned by Miguel or WillBuddy.
+1. Open Facebook Pages in the owner's signed-in Chrome profile.
+2. Confirm the visible page/admin account is owned by the owner or WillBuddy.
 3. Create or select the WillBuddy page.
 4. Upload `public/brand/willbuddy-profile-avatar.png`.
 5. Upload `public/brand/willbuddy-facebook-cover.png`.
@@ -98,11 +98,11 @@ Public check on 2026-06-27:
 - `https://www.youtube.com/@mywillbuddy` returned 404.
 - `https://www.youtube.com/@willbuddy` returned 200 but is not ownership proof and was not recorded as a WillBuddy primitive.
 
-Status: blocked on provider ownership/auth. Creating a channel, changing a handle, or uploading banner/profile assets requires Miguel approval in a signed-in YouTube/Google session.
+Status: blocked on provider ownership/auth. Creating a channel, changing a handle, or uploading banner/profile assets requires the owner approval in a signed-in YouTube/Google session.
 
 Setup steps after approval:
-1. Open YouTube Studio in Miguel's signed-in Chrome profile.
-2. Confirm the visible channel/account is owned by Miguel or WillBuddy.
+1. Open YouTube Studio in the owner's signed-in Chrome profile.
+2. Confirm the visible channel/account is owned by the owner or WillBuddy.
 3. Claim or rename to `@mywillbuddy` if available.
 4. Upload `public/brand/willbuddy-profile-avatar.png`.
 5. Upload `public/brand/willbuddy-youtube-banner.png`.

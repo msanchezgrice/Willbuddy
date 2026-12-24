@@ -1,16 +1,19 @@
-import type { Metadata } from "next";
-import { Libre_Baskerville } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import Script from "next/script";
 import { ClerkProvider } from "@clerk/nextjs";
 import { siteConfig } from "@/lib/site";
 import { Providers } from "./providers";
 import "./globals.css";
 
-const libreBaskerville = Libre_Baskerville({
+const libreBaskerville = localFont({
   variable: "--font-heading",
-  subsets: ["latin"],
-  weight: ["400", "700"],
+  src: [
+    { path: "./fonts/LibreBaskerville-Regular.woff2", weight: "400" },
+    { path: "./fonts/LibreBaskerville-Bold.woff2", weight: "700" },
+  ],
   display: "swap",
+  fallback: ["Georgia", "serif"],
 });
 
 const organizationJsonLd = {
@@ -18,7 +21,7 @@ const organizationJsonLd = {
   "@type": "Organization",
   name: siteConfig.name,
   url: siteConfig.url,
-  logo: `${siteConfig.url}/brand/willbuddy-wordmark.svg`,
+  logo: `${siteConfig.url}/apple-icon.png`,
   description: siteConfig.description,
   contactPoint: {
     "@type": "ContactPoint",
@@ -54,7 +57,7 @@ export const metadata: Metadata = {
     "medical power of attorney",
     "HIPAA authorization",
     "estate plan for parents",
-    "voice estate planning",
+    "Texas guardianship designation",
     "WillBuddy",
   ],
   authors: [{ name: siteConfig.name }],
@@ -65,13 +68,8 @@ export const metadata: Metadata = {
     title: siteConfig.name,
     statusBarStyle: "default",
   },
-  alternates: {
-    canonical: "/",
-  },
+  // No title/description here: Next fills them from each page's own metadata.
   openGraph: {
-    title: siteConfig.title,
-    description: siteConfig.description,
-    url: "/",
     siteName: siteConfig.name,
     locale: "en_US",
     type: "website",
@@ -80,20 +78,22 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "WillBuddy voice-first estate planning for Texas families",
+        alt: "WillBuddy: put your wishes in writing, one question at a time",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: siteConfig.title,
-    description: siteConfig.description,
     images: ["/opengraph-image"],
   },
   robots: {
     index: true,
     follow: true,
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#FAF8F5",
 };
 
 export default function RootLayout({

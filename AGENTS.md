@@ -6,7 +6,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 # WillBuddy
 
-Voice-first estate planning coach for Texas families (https://mywillbuddy.com). Users plan wills, guardianship, healthcare wishes, and powers of attorney by voice conversation or step-by-step answers; WillBuddy then generates Texas-compliant draft documents for attorney review. WillBuddy is not a law firm and does not provide legal advice — keep legal-adjacent copy conservative and never invent legal claims.
+Guided estate planning tool for Texas families (https://mywillbuddy.com). Users plan wills, guardianship, healthcare wishes, and powers of attorney by answering step-by-step questions (voice planning is paused; `/api/gemini/token` always returns 503); WillBuddy then generates Texas draft documents for attorney review. WillBuddy is not a law firm and does not provide legal advice — keep legal-adjacent copy conservative and never invent legal claims.
 
 ## Setup and commands
 
@@ -36,4 +36,4 @@ Voice-first estate planning coach for Texas families (https://mywillbuddy.com). 
 - Site-level agent guidance lives at `public/agents.md` (served at `/agents.md`); machine manifests at `/.well-known/agent-card.json` and `/.well-known/ai-agent.json` (includes guardrails).
 - Public content is fair to read and cite. Account creation, purchases, and form submissions require explicit user confirmation; the purchase CTA is marked with `data-agent-danger="payment"`.
 - Interactive elements carry `data-testid` selectors; primary CTAs carry `data-agent-action`; navigation containers carry `data-agent-nav`; the contact form carries `data-agent-form`.
-- Pricing appears only on the homepage — keep any price references in sync with the visible price and `src/lib/stripe.ts` (currently $49 one-time).
+- Pricing is marketed only on the homepage and repeated in onboarding and at checkout — keep every price reference in sync with the visible price and `src/lib/stripe.ts` (currently $49 one-time).

@@ -77,17 +77,13 @@ export function CoupleInvite({
   }
 
   return (
-    <div className="mx-auto mt-12 max-w-3xl rounded-2xl border border-[#E8E0D6] bg-white p-8 shadow-sm">
-      <p className="text-xs font-semibold uppercase tracking-wide text-[#5B7A5E]">
-        Couple mode
-      </p>
-      <h2 className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2D2A26]">
+    <div className="mt-12 rounded-2xl border border-[#DDD4C7] bg-white p-6 sm:p-10">
+      <h2 className="font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] text-[#2D2A26]">
         Invite your partner to compare answers
       </h2>
-      <p className="mt-3 text-sm leading-relaxed text-[#5A5550]">
+      <p className="mt-3 max-w-2xl leading-relaxed text-[#5B4F3E]">
         Send them a link. They&apos;ll do their own 15-minute session, then
-        we&apos;ll show you where you agree and where to talk it through. No
-        long appointment, no lawyer clock.
+        we&apos;ll show you where you agree and where to talk it through.
       </p>
 
       {error && (
@@ -102,26 +98,27 @@ export function CoupleInvite({
             type="email"
             value={partnerEmail}
             onChange={(e) => setPartnerEmail(e.target.value)}
+            aria-label="Your partner's email (optional)"
             placeholder="partner@example.com (optional)"
-            className="flex-1 rounded-xl border border-[#E8E0D6] bg-white px-4 py-3 text-sm text-[#2D2A26] placeholder:text-[#9B8E7E] focus:border-[#5B7A5E] focus:outline-none focus:ring-2 focus:ring-[#5B7A5E]/20"
+            className="min-h-12 rounded-lg border border-[#A99D8B] bg-white px-4 text-base sm:max-w-sm sm:flex-1 text-[#2D2A26] placeholder:text-[#6F6455] focus:border-[#5B7A5E] focus:outline-none focus:ring-2 focus:ring-[#5B7A5E]/20"
           />
           <button
             type="button"
             onClick={handleCreate}
             disabled={busy}
-            className="rounded-xl bg-[#5B7A5E] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#4a6a4e] disabled:opacity-60"
+            className="min-h-12 rounded-lg bg-pine px-6 font-semibold text-white transition-colors hover:bg-[#35513F] disabled:opacity-60"
           >
             {busy
               ? "Creating..."
               : partnerEmail.trim()
                 ? "Send invite"
-                : "Generate link"}
+                : "Create a link"}
           </button>
         </div>
       ) : (
         <div className="mt-6 space-y-4">
           {emailSent && (
-            <p className="rounded-lg bg-[#5B7A5E]/10 px-3 py-2 text-sm text-[#5B7A5E]">
+            <p className="rounded-lg bg-[#5B7A5E]/10 px-3 py-2 text-sm text-[#446348]">
               Invite email sent. The link is also below if you want to share it another way.
             </p>
           )}
@@ -132,7 +129,7 @@ export function CoupleInvite({
             <button
               type="button"
               onClick={handleCopy}
-              className="shrink-0 rounded-lg bg-[#5B7A5E] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#4a6a4e]"
+              className="shrink-0 rounded-lg min-h-11 bg-pine px-4 text-sm font-semibold text-white hover:bg-[#35513F]"
             >
               {copied ? "Copied!" : "Copy"}
             </button>
@@ -140,9 +137,9 @@ export function CoupleInvite({
           {coupleId && (
             <a
               href={`/couple/compare/${coupleId}`}
-              className="inline-block text-sm font-semibold text-[#5B7A5E] underline underline-offset-2"
+              className="inline-block text-sm font-semibold text-[#446348] underline underline-offset-2"
             >
-              View comparison →
+              View comparison
             </a>
           )}
         </div>

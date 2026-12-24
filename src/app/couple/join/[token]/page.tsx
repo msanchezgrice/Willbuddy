@@ -49,10 +49,10 @@ export default async function CoupleJoinPage({ params }: Props) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-[#FAF8F5] px-4">
         <div className="w-full max-w-md rounded-2xl border border-[#E8E0D6] bg-white p-8 shadow-sm">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[#5B7A5E]">
+          <p className="text-xs font-semibold text-[#446348]">
             You&apos;re invited
           </p>
-          <h1 className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2D2A26]">
+          <h1 className="mt-2 font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] text-[#2D2A26]">
             {primaryName} wants to plan your estate together
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-[#5A5550]">
@@ -62,7 +62,7 @@ export default async function CoupleJoinPage({ params }: Props) {
           </p>
           <Link
             href={`/sign-in?redirect_url=${encodeURIComponent(returnTo)}`}
-            className="mt-6 inline-block w-full rounded-xl bg-[#5B7A5E] px-6 py-3 text-center text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#4a6a4e]"
+            className="mt-6 inline-block w-full rounded-lg bg-pine px-6 py-3 text-center text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#35513F]"
           >
             Sign in to start
           </Link>
@@ -86,13 +86,13 @@ function InviteError({ title, message }: { title: string; message: string }) {
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#FAF8F5] px-4">
       <div className="w-full max-w-md rounded-2xl border border-[#E8E0D6] bg-white p-8 text-center shadow-sm">
-        <h1 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2D2A26]">
+        <h1 className="font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] text-[#2D2A26]">
           {title}
         </h1>
         <p className="mt-3 text-sm text-[#5A5550]">{message}</p>
         <Link
           href="/"
-          className="mt-6 inline-block rounded-xl bg-[#5B7A5E] px-6 py-3 text-sm font-semibold text-white"
+          className="mt-6 inline-block rounded-lg bg-pine px-6 py-3 text-sm font-semibold text-white"
         >
           Go home
         </Link>

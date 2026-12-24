@@ -8,7 +8,7 @@ function formatTime(timestamp: string): string {
   try {
     const d = new Date(timestamp);
     return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-  } catch (_e) {
+  } catch {
     return '';
   }
 }
@@ -27,7 +27,7 @@ export default function TranscriptFeed() {
   if (transcript.length === 0) {
     return (
       <div className="flex flex-1 items-center justify-center px-6 py-12">
-        <p className="text-center text-sm text-[#9B8E7E]">
+        <p className="text-center text-sm text-[#6F6455]">
           Your conversation will appear here.
           <br />
           Tap the microphone to begin.
@@ -50,7 +50,7 @@ export default function TranscriptFeed() {
             )}
           >
             {/* Speaker label */}
-            <span className="text-[11px] font-medium text-[#9B8E7E] px-1">
+            <span className="text-[11px] font-medium text-[#6F6455] px-1">
               {isUser ? 'You' : 'WillBuddy'}
             </span>
 
@@ -67,7 +67,7 @@ export default function TranscriptFeed() {
             </div>
 
             {/* Timestamp */}
-            <span className="text-[10px] text-[#9B8E7E]/70 px-1">
+            <span className="text-[10px] text-[#6F6455]/70 px-1">
               {formatTime(entry.timestamp)}
             </span>
           </div>

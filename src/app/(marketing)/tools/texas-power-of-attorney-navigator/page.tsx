@@ -35,6 +35,7 @@ export const metadata: Metadata = {
       "A free, private decision map for five different Texas incapacity-planning documents.",
     url: canonicalPath,
     type: "website",
+    images: ["/opengraph-image"],
   },
 };
 
@@ -44,10 +45,10 @@ function SourceLink({ href, children }: { href: string; children: React.ReactNod
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-1 font-semibold text-[#4A6A4D] underline decoration-[#5B7A5E]/35 underline-offset-2 hover:text-[#2D2A26]"
+      className="font-semibold text-[#4A6A4D] underline decoration-[#5B7A5E]/35 underline-offset-2 hover:text-[#2D2A26]"
     >
       {children}
-      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+      <ExternalLink className="ml-1 inline size-3.5 align-[-0.125em]" aria-hidden="true" />
     </a>
   );
 }
@@ -100,17 +101,17 @@ export default function TexasPowerOfAttorneyNavigatorPage() {
         }}
       />
 
-      <section className="border-b border-[#E8E0D6] bg-[#F0EBE4]/60 px-4 py-3 md:px-6 md:py-10">
+      <section className="border-b border-[#E8E0D6] bg-[#F0EBE4]/60 px-5 py-3 md:px-8 md:py-10">
         <div className="mx-auto max-w-4xl">
-          <nav aria-label="Breadcrumb" className="hidden text-sm text-[#7F7467] md:block">
+          <nav aria-label="Breadcrumb" className="hidden text-sm text-[#6F6455] md:block">
             <Link href="/">Home</Link> <span aria-hidden="true">/</span>{" "}
             <Link href="/tools">Tools</Link> <span aria-hidden="true">/</span>{" "}
             <span>Texas POA navigator</span>
           </nav>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5B7A5E] md:mt-5 md:text-sm">
+          <p className="text-[11px] font-semibold text-[#446348] md:mt-5 md:text-sm">
             Free Texas decision tool
           </p>
-          <h1 className="mt-1 max-w-3xl font-[family-name:var(--font-heading)] text-2xl font-bold leading-tight text-[#2D2A26] md:mt-4 md:text-5xl">
+          <h1 className="mt-1 max-w-3xl font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] leading-tight text-[#2D2A26] md:mt-4 md:text-5xl">
             <span className="md:hidden">Texas document navigator</span>
             <span className="hidden md:inline">
               Which power of attorney or advance directive does what?
@@ -135,15 +136,15 @@ export default function TexasPowerOfAttorneyNavigatorPage() {
         </div>
       </section>
 
-      <section className="px-3 py-3 md:px-6 md:py-10">
-        <div className="mx-auto max-w-3xl">
+      <section className="px-3 py-3 md:px-8 md:py-10">
+        <div className="mx-auto max-w-4xl">
           <TexasPowerOfAttorneyNavigator />
         </div>
       </section>
 
-      <section className="border-y border-[#E8E0D6] bg-white px-6 py-12 md:py-16">
+      <section className="border-y border-[#E8E0D6] bg-white px-5 sm:px-8 py-12 md:py-16">
         <div className="mx-auto max-w-4xl">
-          <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2D2A26]">
+          <h2 className="font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] text-[#2D2A26]">
             The five documents are not interchangeable
           </h2>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
@@ -209,9 +210,9 @@ export default function TexasPowerOfAttorneyNavigatorPage() {
         </div>
       </section>
 
-      <section className="px-6 py-14 md:py-20">
+      <section className="px-5 sm:px-8 py-14 md:py-20">
         <div className="mx-auto max-w-4xl">
-          <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2D2A26]">
+          <h2 className="font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] text-[#2D2A26]">
             Frequently asked questions
           </h2>
           <div className="mt-6 space-y-4">

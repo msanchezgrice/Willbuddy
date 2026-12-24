@@ -182,9 +182,9 @@ export function EstateReadinessChecklist() {
     >
       <div className="hidden border-b border-[#E8E0D6] bg-[#F0EBE4]/60 px-5 py-6 sm:block sm:px-7">
         <div className="flex items-start gap-3">
-          <ShieldCheck className="mt-1 h-7 w-7 shrink-0 text-[#5B7A5E]" aria-hidden="true" />
+          <ShieldCheck className="mt-1 h-7 w-7 shrink-0 text-[#446348]" aria-hidden="true" />
           <div>
-            <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2D2A26]">
+            <h2 className="font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] text-[#2D2A26]">
               Personalize the checklist
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#5B4F3E]">
@@ -205,11 +205,11 @@ export function EstateReadinessChecklist() {
             />
 
             {profileQuestion ? (
-              <fieldset className="mt-4 min-h-0 sm:mt-7 sm:min-h-[220px]">
+              <fieldset className="mt-4 min-h-0 sm:mt-7">
                 <legend
                   ref={activeLegendRef}
                   tabIndex={-1}
-                  className="font-[family-name:var(--font-heading)] text-lg font-bold leading-snug text-[#2D2A26] outline-none sm:text-2xl"
+                  className="font-[family-name:var(--font-heading)] text-lg tracking-[-0.015em] leading-snug text-[#2D2A26] outline-none sm:text-2xl"
                 >
                   {profileQuestion.legend}
                 </legend>
@@ -252,7 +252,7 @@ export function EstateReadinessChecklist() {
                 <legend
                   ref={activeLegendRef}
                   tabIndex={-1}
-                  className="font-[family-name:var(--font-heading)] text-lg font-bold text-[#2D2A26] outline-none sm:text-2xl"
+                  className="font-[family-name:var(--font-heading)] text-lg tracking-[-0.015em] text-[#2D2A26] outline-none sm:text-2xl"
                 >
                   What do you already have in place?
                 </legend>
@@ -338,20 +338,20 @@ export function EstateReadinessChecklist() {
                 className="mx-auto flex h-36 w-36 flex-col items-center justify-center rounded-full border-8 border-[#9CAF9E] bg-white text-[#2D2A26] md:mx-0"
                 aria-label={`${result.score} percent ready`}
               >
-                <span className="font-[family-name:var(--font-heading)] text-4xl font-bold">
+                <span className="font-[family-name:var(--font-heading)] text-4xl tracking-[-0.015em]">
                   {result.score}
                 </span>
-                <span className="text-xs font-semibold uppercase tracking-wide text-[#6F655A]">
+                <span className="text-xs font-semibold text-[#6F655A]">
                   percent
                 </span>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.17em] text-[#BFD0C0]">
+                <p className="text-xs font-semibold text-[#BFD0C0]">
                   {bandCopy.eyebrow}
                 </p>
                 <h2
                   id="readiness-result-heading"
-                  className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-bold"
+                  className="mt-2 font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em]"
                 >
                   {bandCopy.title}
                 </h2>
@@ -382,7 +382,7 @@ export function EstateReadinessChecklist() {
             <div className="mt-7 flex flex-col gap-3 border-t border-white/15 pt-6 sm:flex-row sm:items-center">
               <Link
                 href="/onboarding"
-                className="inline-flex min-h-11 items-center justify-center rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-[#2D2A26] hover:bg-[#F0EBE4]"
+                className="inline-flex min-h-11 items-center justify-center rounded-lg bg-white px-6 py-2.5 text-sm font-semibold text-[#2D2A26] hover:bg-[#F0EBE4]"
               >
                 Turn decisions into a plan
                 <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />

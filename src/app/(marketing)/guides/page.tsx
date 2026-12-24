@@ -45,24 +45,24 @@ export default function GuidesPage() {
   };
 
   return (
-    <main className="flex-1 px-6 py-16 md:py-24">
+    <main className="flex-1 px-5 sm:px-8 py-10 md:py-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <div className="mx-auto max-w-5xl">
-        <nav aria-label="Breadcrumb" className="text-sm text-[#7F7467]">
+      <div className="mx-auto max-w-6xl">
+        <nav aria-label="Breadcrumb" className="text-sm text-[#6F6455]">
           <Link href="/">Home</Link> <span aria-hidden="true">/</span>{" "}
           <span>Guides</span>
         </nav>
 
         <header className="mt-9 max-w-3xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#5B7A5E]">
+          <p className="text-sm font-semibold text-[#446348]">
             Texas estate-planning guides
           </p>
-          <h1 className="mt-4 font-[family-name:var(--font-heading)] text-4xl font-bold leading-tight text-[#2D2A26] md:text-6xl">
+          <h1 className="mt-4 font-[family-name:var(--font-heading)] text-4xl tracking-[-0.015em] leading-tight text-[#2D2A26] md:text-5xl">
             Learn the tradeoffs before choosing a path.
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-[#5B4F3E]">
@@ -79,9 +79,9 @@ export default function GuidesPage() {
               <Link
                 key={guide.href}
                 href={guide.href}
-                className="group rounded-2xl border border-[#E8E0D6] bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-md"
+                className="group rounded-2xl border border-[#E8E0D6] bg-white p-6 transition hover:shadow-md"
               >
-                <Icon className="h-6 w-6 text-[#5B7A5E]" aria-hidden="true" />
+                <Icon className="h-6 w-6 text-[#446348]" aria-hidden="true" />
                 <h2 className="mt-5 font-[family-name:var(--font-heading)] text-xl font-bold text-[#2D2A26]">
                   {guide.title}
                 </h2>

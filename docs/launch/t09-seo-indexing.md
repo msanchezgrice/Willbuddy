@@ -42,4 +42,4 @@ No IndexNow key file or provider credential was present in the repo or launch pa
 ## Verification
 
 - Production pre-deploy check on 2026-06-27: `https://mywillbuddy.com/` returned 200, but `https://mywillbuddy.com/robots.txt` and `https://mywillbuddy.com/sitemap.xml` returned 404 from the current production deployment.
-- Search Console status remains pending until the production deployment serves `/robots.txt` and `/sitemap.xml`, then the sitemap and URL set should be submitted/requested through Miguel's signed-in Chrome session.
+- Search Console status remains pending until the production deployment serves `/robots.txt` and `/sitemap.xml`, then the sitemap and URL set should be submitted/requested through the owner's signed-in Chrome session.

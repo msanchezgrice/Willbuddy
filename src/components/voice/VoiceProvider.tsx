@@ -171,6 +171,7 @@ export default function VoiceProvider({ children, sessionId: initialSessionId }:
       // not changed, so a completed plan never leaves the user stranded.
       window.setTimeout(() => {
         if (window.location.pathname !== destination) {
+          // eslint-disable-next-line @next/next/no-location-assign-relative-destination
           window.location.assign(destination);
         }
       }, 2000);
@@ -319,6 +320,8 @@ export default function VoiceProvider({ children, sessionId: initialSessionId }:
         if (Array.isArray(cached.plan) && cached.plan.length) {
           const cachedPlan = resolvePlan(cached.plan);
           planRef.current = cachedPlan;
+          // localStorage is client-only, so this hydrates after first render.
+          // eslint-disable-next-line react-hooks/set-state-in-effect
           setSectionPlan(cachedPlan);
         }
         if (Array.isArray(cached.sectionsCompleted)) {

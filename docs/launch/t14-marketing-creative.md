@@ -356,7 +356,7 @@ Claims to block before launch:
 
 ## Technical Checks
 
-- Read `/Users/miguel/Willbuddy/AGENTS.md` before edits.
+- Read `AGENTS.md` before edits.
 - Read T14 launch prompt, `TASKS.md`, `launch-ledger.md`, `task-manifest.json`, `warm-start-primitives.json`, and `launch-runs/T14/status.md`.
 - Fetched filtered repo artifact to `/tmp/warmstart/willbuddy-repo-artifact-T14.jsonl`; artifact contained 112 JSONL lines.
 - Read product positioning in `gtm-analysis.json`, homepage copy in `src/app/page.tsx`, legal/footer evidence in `docs/launch/t10-legal-footer.md`, SEO evidence in `docs/launch/t09-seo-indexing.md`, and analytics/UTM-relevant events in `docs/launch/t07-analytics.md`.

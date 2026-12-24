@@ -134,14 +134,12 @@ function pageFor(inputMethod) {
   return { nodes: all(tree), choices };
 }
 
-test('method chooser disables voice and keeps the guided action available', () => {
+test('plan start offers only the guided action, with no voice control', () => {
   const { nodes, choices } = pageFor(undefined);
   const buttons = nodes.filter((node) => node.type === 'button');
-  assert.equal(buttons.length, 2);
-  assert.equal(buttons[0].props.disabled, true);
-  assert.equal(buttons[0].props.onClick, undefined);
-  assert.notEqual(buttons[1].props.disabled, true);
-  buttons[1].props.onClick();
+  assert.equal(buttons.length, 1);
+  assert.notEqual(buttons[0].props.disabled, true);
+  buttons[0].props.onClick();
   assert.deepEqual(choices, ['guided']);
 });
 

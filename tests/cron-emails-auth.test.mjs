@@ -140,7 +140,7 @@ test('nonblank configured value is compared exactly without silently trimming it
 });
 
 test('framework automatic HEAD reuses the guarded GET; OPTIONS and unsupported methods do no work', async () => {
-  const {state, exports, methods, request} = fixture();
+  const {state, exports, methods} = fixture();
   assert.deepEqual(Object.keys(exports), ['GET']);
   assert.equal(methods.HEAD, exports.GET);
   for (const method of ['POST', 'PUT', 'PATCH', 'DELETE']) {

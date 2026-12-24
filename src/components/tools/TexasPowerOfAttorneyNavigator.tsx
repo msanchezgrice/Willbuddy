@@ -116,7 +116,7 @@ export function TexasPowerOfAttorneyNavigator() {
       {!showResult && (
         <div className="mx-auto max-w-2xl">
           <div className="mb-6 hidden border-b border-[#E8E0D6] pb-5 sm:block">
-            <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2D2A26]">
+            <h2 className="font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] text-[#2D2A26]">
               Five jobs, five different documents
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[#6B5E50]">
@@ -130,7 +130,7 @@ export function TexasPowerOfAttorneyNavigator() {
             <legend
               ref={questionLegendRef}
               tabIndex={-1}
-              className="font-[family-name:var(--font-heading)] text-lg font-bold leading-snug text-[#2D2A26] outline-none sm:text-2xl"
+              className="font-[family-name:var(--font-heading)] text-lg tracking-[-0.015em] leading-snug text-[#2D2A26] outline-none sm:text-2xl"
             >
               {currentQuestion.prompt}
             </legend>
@@ -177,10 +177,10 @@ export function TexasPowerOfAttorneyNavigator() {
       <div aria-live="polite">
         {showResult && (
           <section>
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#5B7A5E]">
+            <p className="text-sm font-semibold text-[#446348]">
               Your document map
             </p>
-            <h2 className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2D2A26]">
+            <h2 className="mt-2 font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] text-[#2D2A26]">
               {recommendations.length > 0
                 ? `Review ${recommendations.length} document${recommendations.length === 1 ? "" : "s"}`
                 : "No document was triggered by these answers"}
@@ -194,7 +194,7 @@ export function TexasPowerOfAttorneyNavigator() {
                     className="flex gap-3 rounded-2xl bg-[#F0EBE4]/70 p-5"
                   >
                     <CheckCircle2
-                      className="mt-0.5 h-5 w-5 shrink-0 text-[#5B7A5E]"
+                      className="mt-0.5 h-5 w-5 shrink-0 text-[#446348]"
                       aria-hidden="true"
                     />
                     <div>
@@ -228,7 +228,7 @@ export function TexasPowerOfAttorneyNavigator() {
               </p>
               <Link
                 href="/onboarding"
-                className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-6 py-2.5 font-semibold text-[#2D2A26]"
+                className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg bg-white px-6 py-2.5 font-semibold text-[#2D2A26]"
                 onClick={() =>
                   captureAnalyticsEvent("tool_cta_clicked", {
                     tool: "texas_directive_navigator",

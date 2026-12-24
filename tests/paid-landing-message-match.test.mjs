@@ -21,7 +21,7 @@ test("paid tool landers expose the free, no-signup, two-minute promise", async (
     assert.match(page, /px-3 py-3/);
   }
 
-  assert.match(costPage, /hidden text-sm text-\[#7F7467\] md:block/);
+  assert.match(costPage, /hidden text-sm text-\[#6F6455\] md:block/);
   assert.match(costPage, /hidden max-w-3xl text-lg[^\n]+md:block/);
 });
 
@@ -39,7 +39,7 @@ test("intestacy paid landing leads with the outcome and starts the quiz before m
   assert.match(page, new RegExp(headline.replace(/[?]/g, "\\?")));
   assert.match(
     page,
-    /hidden font-mono text-\[11px\][^\n]+md:block/
+    /hidden text-sm font-medium[^\n]+md:block/
   );
   assert.ok(page.indexOf(headline) < page.indexOf(promise));
   assert.ok(page.indexOf(promise) < page.indexOf(calculator));

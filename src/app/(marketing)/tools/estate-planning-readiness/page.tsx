@@ -15,6 +15,7 @@ export const metadata: Metadata = {
       "Personalize a Texas estate-planning checklist, see your score, and get your next three actions without an email gate.",
     url: "/tools/estate-planning-readiness",
     type: "website",
+    images: ["/opengraph-image"],
   },
 };
 
@@ -94,19 +95,19 @@ export default function EstatePlanningReadinessPage() {
         }}
       />
 
-      <section className="border-b border-[#E8E0D6] bg-[#F0EBE4]/55 px-4 py-3 md:px-6 md:py-10">
+      <section className="border-b border-[#E8E0D6] bg-[#F0EBE4]/55 px-5 py-3 md:px-8 md:py-10">
         <div className="mx-auto max-w-4xl">
-          <nav aria-label="Breadcrumb" className="mb-5 hidden text-sm text-[#7F7467] md:block">
+          <nav aria-label="Breadcrumb" className="mb-5 hidden text-sm text-[#6F6455] md:block">
             <Link href="/" className="hover:text-[#2D2A26]">Home</Link>{" "}
             <span aria-hidden="true">/</span>{" "}
             <Link href="/tools" className="hover:text-[#2D2A26]">Tools</Link>{" "}
             <span aria-hidden="true">/</span>{" "}
             <span>Readiness checklist</span>
           </nav>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5B7A5E] md:text-sm">
+          <p className="text-[11px] font-semibold text-[#446348] md:text-sm">
             Free personalized tool
           </p>
-          <h1 className="mt-1 max-w-3xl font-[family-name:var(--font-heading)] text-2xl font-bold leading-tight text-[#2D2A26] md:mt-4 md:text-5xl">
+          <h1 className="mt-1 max-w-3xl font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] leading-tight text-[#2D2A26] md:mt-4 md:text-5xl">
             How ready is your estate plan?
           </h1>
           <p className="mt-4 hidden max-w-2xl text-base leading-relaxed text-[#5B4F3E] md:block md:text-lg">
@@ -115,22 +116,22 @@ export default function EstatePlanningReadinessPage() {
             result.
           </p>
           <div className="mt-5 hidden flex-wrap gap-2 text-xs font-semibold text-[#4A6A4D] md:flex">
-            <span className="rounded-full bg-white px-3 py-1.5">About 3 minutes</span>
-            <span className="rounded-full bg-white px-3 py-1.5">No email gate</span>
-            <span className="rounded-full bg-white px-3 py-1.5">Privacy-safe analytics</span>
+            <span className="rounded-lg bg-white px-3 py-1.5">About 3 minutes</span>
+            <span className="rounded-lg bg-white px-3 py-1.5">No email gate</span>
+            <span className="rounded-lg bg-white px-3 py-1.5">Privacy-safe analytics</span>
           </div>
         </div>
       </section>
 
-      <section className="px-3 py-3 md:px-6 md:py-10">
-        <div className="mx-auto max-w-3xl">
+      <section className="px-3 py-3 md:px-8 md:py-10">
+        <div className="mx-auto max-w-4xl">
           <EstateReadinessChecklist />
         </div>
       </section>
 
-      <section className="border-t border-[#E8E0D6] bg-white px-6 py-14">
+      <section className="border-t border-[#E8E0D6] bg-white px-5 sm:px-8 py-14">
         <div className="mx-auto max-w-4xl">
-          <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2D2A26]">
+          <h2 className="font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] text-[#2D2A26]">
             What this checklist covers
           </h2>
           <div className="mt-5 grid gap-5 text-sm leading-relaxed text-[#5B4F3E] md:grid-cols-3">
@@ -198,9 +199,9 @@ export default function EstatePlanningReadinessPage() {
         </div>
       </section>
 
-      <section className="px-6 py-14 md:py-16">
+      <section className="px-5 sm:px-8 py-14 md:py-16">
         <div className="mx-auto max-w-4xl">
-          <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2D2A26]">
+          <h2 className="font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] text-[#2D2A26]">
             Frequently asked questions
           </h2>
           <div className="mt-5 space-y-3">

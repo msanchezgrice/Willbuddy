@@ -152,21 +152,15 @@ export function SummaryActions({
 
   if (!isPaid) {
     return (
-      <div className="mx-auto max-w-2xl rounded-2xl border border-[#E8E0D6] bg-white p-8 text-center shadow-sm">
-        <div className="mb-2 flex items-center justify-center gap-2">
-          <LockIcon />
-          <p className="text-xs font-semibold uppercase tracking-wide text-[#5B7A5E]">
-            Your documents are ready
-          </p>
-        </div>
-        <h3 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2D2A26]">
-          Unlock your complete estate plan
+      <div className="rounded-2xl border border-[#CFC4B4] bg-white p-6 sm:p-10">
+        <h3 className="font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] text-[#2D2A26]">
+          Download your drafts
         </h3>
-        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#5A5550]">
-          Download your {docCountLabel} as a single PDF you can bring to any
-          Texas estate attorney to finalize and sign.
+        <p className="mt-3 max-w-xl leading-relaxed text-[#5B4F3E]">
+          Get your {docCountLabel} as PDFs to bring to a Texas estate planning
+          attorney, who should review and finalize them before you sign.
         </p>
-        <ul className="mx-auto mt-5 max-w-xs space-y-2 text-left text-sm text-[#5A5550]">
+        <ul className="mt-5 max-w-xl space-y-2.5 text-[#5B4F3E]">
           {[
             docLabels.join(", "),
             docCount > 1
@@ -195,22 +189,22 @@ export function SummaryActions({
           data-agent-action="purchase"
           data-agent-danger="payment"
           data-agent-confirm="stripe-checkout"
-          className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[#5B7A5E] px-8 py-3.5 font-semibold text-white shadow-lg shadow-[#5B7A5E]/25 transition-all hover:-translate-y-0.5 hover:bg-[#4A6A4D] disabled:opacity-60"
+          className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-pine px-6 font-semibold text-white transition-colors hover:bg-[#35513F] disabled:opacity-60"
         >
-          {checkoutLoading ? "Starting checkout…" : "Unlock documents — $49"}
+          {checkoutLoading ? "Starting checkout…" : "Pay $49 and download"}
         </button>
-        <p className="mt-3 text-xs text-[#9B8E7E]">
-          One-time payment · Secure checkout by Stripe
+        <p className="mt-3 text-sm text-[#6F6455]">
+          One payment, no subscription. Checkout is handled by Stripe.
         </p>
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col items-center gap-4">
+    <div className="flex flex-col items-start gap-4">
       {justPaid && (
-        <p className="rounded-lg bg-[#5B7A5E]/10 px-4 py-2 text-sm font-medium text-[#5B7A5E]">
-          Payment received — your documents are unlocked. Thank you!
+        <p className="rounded-lg bg-[#5B7A5E]/10 px-4 py-2 text-sm font-medium text-[#446348]">
+          Payment received. Your drafts are ready to download.
         </p>
       )}
       {error && (
@@ -218,17 +212,17 @@ export function SummaryActions({
           {error}
         </p>
       )}
-      <div className="flex flex-col justify-center gap-4 sm:flex-row sm:flex-wrap">
+      <div className="flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap">
         <button
           onClick={handleDownloadPdf}
           disabled={downloading || downloadingZip}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#5B7A5E] px-8 py-3.5 font-semibold text-white shadow-lg shadow-[#5B7A5E]/25 transition-all hover:-translate-y-0.5 hover:bg-[#4A6A4D] disabled:opacity-60"
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-pine px-6 font-semibold text-white transition-colors hover:bg-[#35513F] disabled:opacity-60"
         >
           <DownloadIcon />
           {downloading
             ? "Preparing PDF…"
             : docCount > 1
-              ? "Download All (One PDF)"
+              ? "Download all as one PDF"
               : "Download PDF"}
         </button>
 
@@ -236,7 +230,7 @@ export function SummaryActions({
           <button
             onClick={handleDownloadZip}
             disabled={downloading || downloadingZip}
-            className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#5B7A5E] px-8 py-3.5 font-semibold text-[#5B7A5E] transition-colors hover:bg-[#5B7A5E]/5 disabled:opacity-60"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border-[1.5px] border-pine bg-white px-6 font-semibold text-pine transition-colors hover:bg-[#F0EBE4] disabled:opacity-60"
           >
             <DownloadIcon />
             {downloadingZip ? "Preparing ZIP…" : `Download ZIP (${docCount} PDFs)`}
@@ -246,33 +240,25 @@ export function SummaryActions({
         <button
           onClick={handleShare}
           disabled={shareLoading}
-          className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#5B7A5E] px-8 py-3.5 font-semibold text-[#5B7A5E] transition-colors hover:bg-[#5B7A5E]/5 disabled:opacity-50"
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border-[1.5px] border-pine bg-white px-6 font-semibold text-pine transition-colors hover:bg-[#F0EBE4] disabled:opacity-50"
         >
           <ShareIcon />
           {copied
-            ? "Link Copied!"
+            ? "Link copied"
             : shareLoading
-              ? "Creating Link..."
+              ? "Creating link…"
               : shareToken
-                ? "Copy Share Link"
-                : "Share with Attorney"}
+                ? "Copy share link"
+                : "Share with your attorney"}
         </button>
       </div>
     </div>
   );
 }
 
-function LockIcon() {
-  return (
-    <svg className="h-4 w-4 text-[#5B7A5E]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-    </svg>
-  );
-}
-
 function CheckIcon() {
   return (
-    <svg className="mt-0.5 h-4 w-4 shrink-0 text-[#5B7A5E]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+    <svg className="mt-0.5 h-4 w-4 shrink-0 text-[#446348]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
       <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
     </svg>
   );

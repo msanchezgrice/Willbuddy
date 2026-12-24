@@ -76,7 +76,7 @@ test("quiz pages prioritize the active question on small screens", async () => {
     ]);
 
   for (const page of [readinessPage, poaPage, intestacyPage]) {
-    assert.match(page, /px-4 py-3/);
+    assert.match(page, /px-5 py-3/);
     assert.match(page, /hidden[^"]*md:block/);
     assert.match(page, /px-3 py-3/);
   }

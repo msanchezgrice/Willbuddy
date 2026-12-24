@@ -57,7 +57,7 @@ export function ShareDocumentDownloads({
       <h2 className="font-[family-name:var(--font-heading)] text-lg font-bold text-[#5B4F3E] mb-2">
         Download Documents
       </h2>
-      <p className="text-sm text-[#9B8E7E] mb-5">
+      <p className="text-sm text-[#6F6455] mb-5">
         {multiple
           ? "Download as one combined PDF, individual PDFs, or a ZIP of all documents."
           : "Download the document as a PDF."}
@@ -76,7 +76,7 @@ export function ShareDocumentDownloads({
           onClick={() =>
             handleDownload("all", base, "WillBuddy_Estate_Plan.pdf")
           }
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#5B7A5E] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#4A6A4D] disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-2 rounded-lg bg-pine px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#35513F] disabled:opacity-60"
         >
           {loading === "all" ? "Preparing…" : "All in One PDF"}
         </button>
@@ -91,7 +91,7 @@ export function ShareDocumentDownloads({
                 "WillBuddy_Estate_Plan_Documents.zip"
               )
             }
-            className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#5B7A5E] px-5 py-2.5 text-sm font-semibold text-[#5B7A5E] transition-colors hover:bg-[#5B7A5E]/5 disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-pine px-5 py-2.5 text-sm font-semibold text-[#446348] transition-colors hover:bg-[#5B7A5E]/5 disabled:opacity-60"
           >
             {loading === "zip"
               ? "Preparing…"
@@ -116,7 +116,7 @@ export function ShareDocumentDownloads({
             className="flex items-center justify-between rounded-lg border border-[#E8E0D6] px-4 py-2.5 text-left text-sm text-[#5B4F3E] transition-colors hover:border-[#5B7A5E]/40 hover:bg-[#FAF8F5] disabled:opacity-60"
           >
             <span>{DOC_TYPE_LABELS[docType]}</span>
-            <span className="text-xs font-medium text-[#5B7A5E]">
+            <span className="text-xs font-medium text-[#446348]">
               {loading === docType ? "…" : "PDF ↓"}
             </span>
           </button>

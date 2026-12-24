@@ -41,7 +41,7 @@ export default async function SessionHomePage() {
     return (
       <main className="flex min-h-[100dvh] flex-col items-center justify-center gap-6 bg-[#FAF8F5] px-6 text-center">
         <div>
-          <h1 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2D2A26]">
+          <h1 className="font-[family-name:var(--font-heading)] text-2xl tracking-[-0.015em] text-[#2D2A26]">
             Setting up your plan…
           </h1>
           <p className="mt-2 text-[#5B4F3E]">
@@ -82,10 +82,10 @@ export default async function SessionHomePage() {
       <div className="mx-auto max-w-3xl px-6 py-10">
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2D2A26]">
+            <h1 className="font-[family-name:var(--font-heading)] text-3xl tracking-[-0.015em] text-[#2D2A26]">
               Your plans
             </h1>
-            <p className="mt-1 text-[#9B8E7E]">
+            <p className="mt-1 text-[#6F6455]">
               Pick up where you left off, or start a fresh plan.
             </p>
           </div>
@@ -115,20 +115,20 @@ export default async function SessionHomePage() {
                       <span
                         className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
                           isComplete
-                            ? "bg-[#5B7A5E]/10 text-[#5B7A5E]"
+                            ? "bg-[#5B7A5E]/10 text-[#446348]"
                             : "bg-amber-100 text-amber-700"
                         }`}
                       >
                         {isComplete ? "Completed" : "In progress"}
                       </span>
-                      <span className="text-xs text-[#9B8E7E]">
+                      <span className="text-xs text-[#6F6455]">
                         Started {formatDate(session.started_at)}
                       </span>
                     </div>
                     <p className="mt-3 text-sm font-medium text-[#2D2A26]">
-                      {plan.map((s) => SECTION_LABELS[s]).join(" · ")}
+                      {plan.map((s) => SECTION_LABELS[s]).join(", ")}
                     </p>
-                    <p className="mt-1 text-xs text-[#9B8E7E]">
+                    <p className="mt-1 text-xs text-[#6F6455]">
                       {completed.length} of {plan.length} sections ·{" "}
                       {decisionCount} answer{decisionCount === 1 ? "" : "s"} saved
                     </p>
@@ -139,14 +139,14 @@ export default async function SessionHomePage() {
                       {!isComplete && (
                         <Link
                           href={`/session/${session.id}`}
-                          className="rounded-full bg-[#5B7A5E] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#4A6A4D]"
+                          className="rounded-lg bg-pine px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#35513F]"
                         >
                           Resume
                         </Link>
                       )}
                       <Link
                         href={`/summary/${session.id}`}
-                        className="rounded-full border border-[#E8E0D6] px-4 py-2 text-sm font-semibold text-[#5B7A5E] transition-colors hover:border-[#5B7A5E]/40 hover:bg-[#5B7A5E]/5"
+                        className="rounded-full border border-[#E8E0D6] px-4 py-2 text-sm font-semibold text-[#446348] transition-colors hover:border-[#5B7A5E]/40 hover:bg-[#5B7A5E]/5"
                       >
                         {isComplete ? "Review & documents" : "View progress"}
                       </Link>

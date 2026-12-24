@@ -33,6 +33,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Pre-Clerk magic-link pages. Old bookmarks and emails still land here.
+      { source: "/login", destination: "/sign-in", permanent: true },
+      { source: "/callback", destination: "/sign-in", permanent: false },
       {
         source: "/:path*",
         has: [{ type: "host", value: "www.mywillbuddy.com" }],

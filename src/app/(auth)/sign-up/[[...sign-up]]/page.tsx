@@ -1,6 +1,10 @@
+import type { Metadata } from "next";
 import { SignUp } from "@clerk/nextjs";
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
+import { AuthFormStatus } from "@/components/auth/AuthFormStatus";
+
+export const metadata: Metadata = { title: "Create your account" };
 
 export default async function SignUpPage() {
   const { userId } = await auth();
@@ -9,17 +13,18 @@ export default async function SignUpPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#FAF8F5] px-4">
+    <>
+      <AuthFormStatus formName="sign-up form" heading="Create your free account" />
       <SignUp
         forceRedirectUrl="/session"
         signInUrl="/sign-in"
         appearance={{
           elements: {
             rootBox: "mx-auto",
-            card: "shadow-lg",
+            card: "shadow-none",
           },
         }}
       />
-    </div>
+    </>
   );
 }

@@ -29,7 +29,6 @@ import {
   spring,
   useCurrentFrame,
   useVideoConfig,
-  Easing,
 } from "remotion";
 
 const COLORS = {

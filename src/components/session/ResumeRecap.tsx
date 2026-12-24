@@ -18,7 +18,7 @@ export default function ResumeRecap() {
 
   return (
     <div className="mb-6 rounded-2xl border border-[#E8E0D6] bg-white p-5 shadow-sm">
-      <p className="text-xs font-semibold uppercase tracking-wider text-[#5B7A5E]">
+      <p className="text-xs font-semibold text-[#446348]">
         Welcome back
       </p>
       <p className="mt-1 text-sm text-[#5B4F3E]">
@@ -35,7 +35,7 @@ export default function ResumeRecap() {
           {done.map((s) => (
             <span
               key={s}
-              className="rounded-full bg-[#5B7A5E]/10 px-2.5 py-1 text-xs font-medium text-[#5B7A5E]"
+              className="rounded-full bg-[#5B7A5E]/10 px-2.5 py-1 text-xs font-medium text-[#446348]"
             >
               {SECTION_LABELS[s as Section]}
             </span>
@@ -47,7 +47,7 @@ export default function ResumeRecap() {
         <dl className="mt-4 space-y-1.5 border-t border-[#F0EBE4] pt-3">
           {recent.map((d) => (
             <div key={d.id} className="flex items-baseline justify-between gap-3">
-              <dt className="text-xs capitalize text-[#9B8E7E]">
+              <dt className="text-xs capitalize text-[#6F6455]">
                 {d.key.replace(/_/g, ' ')}
               </dt>
               <dd className="truncate text-sm font-medium text-[#2D2A26]">
